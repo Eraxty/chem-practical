@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem Practical Notes</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1d1f; --mute:#5f6368; --line:#c9c4b8;
+  --acc:#7b3fe4; --acc2:#0a7d62; --warn:#b4442a; --pink:#d63384; --chip:#efeaff; --hl:#fff3b0;
+  --n0:#7b3fe4; --n1:#efeaff; --n2:#e6f6f1; --n3:#fff1e6; --n4:#fde8f1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121214; --card:#1c1c20; --ink:#ececf1; --mute:#a2a2ad; --line:#45454f;
+    --acc:#b394ff; --acc2:#4fd1a7; --warn:#ff8a70; --pink:#ff7ab6; --chip:#2a2440; --hl:#4a4320;
+    --n0:#8d5cf0; --n1:#2a2440; --n2:#173029; --n3:#3a2a1c; --n4:#3a1f2c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121214; --card:#1c1c20; --ink:#ececf1; --mute:#a2a2ad; --line:#45454f;
+  --acc:#b394ff; --acc2:#4fd1a7; --warn:#ff8a70; --pink:#ff7ab6; --chip:#2a2440; --hl:#4a4320;
+  --n0:#8d5cf0; --n1:#2a2440; --n2:#173029; --n3:#3a2a1c; --n4:#3a1f2c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 16px 8px;max-width:1000px;margin:auto}
+h1{margin:0 0 4px;font-size:1.9rem;letter-spacing:-.02em}
+h2{font-size:1.45rem;margin:40px 0 10px;padding-top:8px;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:22px 0 8px;color:var(--acc)}
+main{max-width:1000px;margin:auto;padding:0 16px 80px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 16px;white-space:nowrap}
+nav.toc a{color:var(--ink);text-decoration:none;background:var(--chip);padding:5px 11px;border-radius:99px;font-size:.88rem;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.tip{border-left:4px solid var(--acc2)}
+.warn{border-left:4px solid var(--warn)}
+.mute{color:var(--mute)}
+b.k,.k{background:var(--hl);padding:0 3px;border-radius:3px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+.tw{overflow-x:auto;margin:10px 0}
+.tw table{min-width:560px}
+ol.steps{padding-left:22px}
+ol.steps li{margin:6px 0}
+code,.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--chip);padding:1px 5px;border-radius:4px}
+.eqblock{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--chip);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre;font-size:.88rem;line-height:1.6}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.marks div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.marks strong{display:block;font-size:1.6rem;color:var(--acc)}
+/* mind map */
+.mmwrap{overflow-x:auto;padding:14px 4px;border:1px dashed var(--line);border-radius:12px;background:var(--card);margin:12px 0}
+.mmhint{font-size:.8rem;color:var(--mute);margin:4px 0 0}
+.mm,.mm ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center}
+.mm ul{padding-left:22px;position:relative}
+.mm ul::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:2px solid var(--line)}
+.mm li{display:flex;align-items:center;position:relative;padding:4px 0 4px 22px}
+.mm > li{padding-left:0}
+.mm li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--line)}
+.mm li::after{content:"";position:absolute;left:0;top:50%;width:22px;border-top:2px solid var(--line)}
+.mm li:first-child::before{top:50%}
+.mm li:last-child::before{bottom:50%}
+.mm li:only-child::before,.mm > li::before,.mm > li::after{display:none}
+.n{flex:none;width:max-content;max-width:250px;border-radius:10px;padding:6px 10px;font-size:.84rem;line-height:1.35;border:1px solid var(--line);background:var(--n2)}
+.n b{display:block;font-size:.9rem}
+.n.r{background:var(--n0);color:#fff;border:none;font-size:1rem;font-weight:700}
+.n.a{background:var(--n1)}
+.n.c{background:var(--n3)}
+.n.d{background:var(--n4)}
+.pill{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--chip);margin-right:4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+.themebtn{position:fixed;right:12px;bottom:12px;z-index:9;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 12px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Chem Practical: Zero to 30/30</h1>
+  <div class="mute">Built from your own lab record (Exp 1–20), your teacher's notes and the CBSE scheme. Each section has a mind map (swipe sideways) and then full notes under it.</div>
+</header>
+<nav class="toc">
+  <a href="#plan">Exam plan</a><a href="#tit">Titration</a><a href="#tcalc">Titration maths</a>
+  <a href="#salt">Salt analysis</a><a href="#anion">Anions</a><a href="#cation">Cations</a><a href="#my10">Your 10 salts</a>
+  <a href="#fg">Functional groups</a><a href="#food">Food tests</a><a href="#prep">Mohr's salt / alum</a><a href="#proj">Project</a><a href="#last">Night-before list</a>
+  <a href="easy.html">Easy mode</a><a href="salt-game.html">🎮 Salt game</a><a href="viva.html">Viva Qs →</a>
+</nav>
+<main>
+
+<!-- ============ PLAN ============ -->
+<h2 id="plan">0. What tomorrow looks like</h2>
+<div class="marks">
+  <div><strong>8</strong>Titration</div>
+  <div><strong>8</strong>Salt analysis</div>
+  <div><strong>6</strong>Functional group</div>
+  <div><strong>4</strong>Project + record file</div>
+  <div><strong>4</strong>Viva</div>
+</div>
+<div class="card tip">
+<b>How marks are really given:</b> in titration and salt analysis, most marks come from the <b>written procedure + observation table + correct answer</b>. Even if your result is a bit off, a neat table, correct equation and correct formula get you most of the 8. Write everything in the <b>Experiment | Observation | Inference</b> format, just like your record.
+</div>
+<div class="card warn">
+<b>Carry:</b> lab coat, practical file (brown cover, index without dates, all 20 exps corrected), project report with cover page. Files get signed on the day.
+</div>
+
+<!-- ============ TITRATION ============ -->
+<h2 id="tit">1. Titration (8 marks)</h2>
+<p>You are finding <b>how strong a KMnO₄ solution is</b>. You do that by reacting it with a solution you <i>know</i> the strength of (oxalic acid or Mohr's salt). KMnO₄ is purple. When it reacts it turns colourless. The moment it stops turning colourless (one extra drop stays pink), you have reached the <b>end point</b>.</p>
+
+<div class="mmwrap"><ul class="mm"><li><div class="n r">Titration<br>(Redox / KMnO₄)</div>
+<ul>
+  <li><div class="n a"><b>Burette (top)</b>KMnO₄ (purple, unknown strength). Read <span class="k">UPPER</span> meniscus (it's dark).</div></li>
+  <li><div class="n a"><b>Conical flask (bottom)</b>10 mL of oxalic acid OR Mohr's salt (pipette) + 1 test tube (~7–10 mL) dil. H₂SO₄</div>
+    <ul>
+      <li><div class="n c"><b>Oxalic acid (M/50)</b>0.252 g in 100 mL. Molar mass 126. n = 2. <span class="k">HEAT to 60–70 °C</span></div></li>
+      <li><div class="n c"><b>Mohr's salt (M/20)</b>1.96 g in 100 mL. Molar mass 392. n = 1. <span class="k">NO heating</span></div></li>
+    </ul></li>
+  <li><div class="n a"><b>Indicator</b>None needed. KMnO₄ is a <b>self-indicator</b>.</div></li>
+  <li><div class="n a"><b>End point</b>Colourless → <b>light permanent pink</b></div></li>
+  <li><div class="n a"><b>Formula</b>n₁M₁V₁ = n₂M₂V₂<br>KMnO₄ n = 5</div>
+    <ul>
+      <li><div class="n c"><b>Molarity</b>M₁ = n₂M₂V₂ / (5 × V₁)</div></li>
+      <li><div class="n c"><b>Strength (g/L)</b>= Molarity × 158</div></li>
+    </ul></li>
+  <li><div class="n a"><b>Why H₂SO₄?</b>KMnO₄ needs acid medium. HCl gets oxidised to Cl₂, HNO₃ is itself an oxidiser → both wrong.</div></li>
+</ul></li></ul></div>
+<p class="mmhint">↔ swipe sideways to see the whole map</p>
+
+<h3>What is what (the "tf is oxalic acid" part)</h3>
+<div class="tw"><table>
+<tr><th>Thing</th><th>Formula</th><th>Role</th><th>Molar mass</th><th>n-factor</th></tr>
+<tr><td>Potassium permanganate</td><td>KMnO₄</td><td>Oxidising agent, goes in <b>burette</b>, unknown strength</td><td>158</td><td>5 (MnO₄⁻ → Mn²⁺)</td></tr>
+<tr><td>Oxalic acid (hydrated)</td><td>(COOH)₂·2H₂O</td><td>Reducing agent, standard solution in <b>flask</b></td><td>126</td><td>2 (C₂O₄²⁻ → 2CO₂)</td></tr>
+<tr><td>Mohr's salt (ferrous ammonium sulphate)</td><td>FeSO₄·(NH₄)₂SO₄·6H₂O</td><td>Reducing agent, standard solution in <b>flask</b></td><td>392</td><td>1 (Fe²⁺ → Fe³⁺)</td></tr>
+<tr><td>Dilute sulphuric acid</td><td>H₂SO₄</td><td>Gives H⁺ so KMnO₄ works</td><td>–</td><td>–</td></tr>
+</table></div>
+
+<h3>Equations (write these in the exam)</h3>
+<div class="two">
+<div class="card"><b>KMnO₄ vs Oxalic acid</b>
+<div class="eqblock">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O ] ×2
+C₂O₄²⁻ → 2CO₂ + 2e⁻          ] ×5
+─────────────────────────────────
+2MnO₄⁻ + 16H⁺ + 5C₂O₄²⁻ → 2Mn²⁺ + 10CO₂ + 8H₂O</div></div>
+<div class="card"><b>KMnO₄ vs Mohr's salt</b>
+<div class="eqblock">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O
+Fe²⁺ → Fe³⁺ + e⁻            ] ×5
+─────────────────────────────────
+MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O</div></div>
+</div>
+
+<h3>Step 1: Make the standard solution (if they ask you to)</h3>
+<div class="card">
+<b>How much to weigh:</b> <code>mass (g) = Molarity × Molar mass × Volume(mL) / 1000</code>
+<div class="tw"><table>
+<tr><th>Solution</th><th>100 mL</th><th>250 mL</th></tr>
+<tr><td>M/50 oxalic acid</td><td>0.252 g</td><td>0.63 g</td></tr>
+<tr><td>M/20 oxalic acid</td><td>0.63 g</td><td>1.575 g</td></tr>
+<tr><td>M/20 Mohr's salt</td><td>1.96 g</td><td>4.90 g</td></tr>
+<tr><td>M/40 Mohr's salt</td><td>0.98 g</td><td>2.45 g</td></tr>
+</table></div>
+Example from your file: <code>1/50 = x/126 × 1000/100 → x = 0.252 g</code>
+</div>
+<ol class="steps">
+<li>Weigh a clean, dry <b>watch glass</b> (your record: 23.15 g). Add crystals until the balance shows watch glass + required mass (23.15 + 0.252 = 23.402 g).</li>
+<li>Put a <b>funnel</b> on a 100 mL <b>measuring (volumetric) flask</b>. Tip the crystals in. Wash the watch glass and funnel with distilled water into the flask so nothing is lost.</li>
+<li><b>Mohr's salt only:</b> add ~2 mL dil. H₂SO₄ first (stops hydrolysis of Fe²⁺).</li>
+<li>Swirl till dissolved. Add distilled water up to just below the mark, then dropwise until the <b>lower meniscus</b> touches the mark. Stopper and shake (invert) a few times.</li>
+</ol>
+
+<h3>Step 2: Doing the titration with your hands</h3>
+<ol class="steps">
+<li><b>Burette:</b> wash with water, then rinse with a little KMnO₄ (so water doesn't dilute it). Clamp it vertical. Fill with KMnO₄ using a funnel, <b>remove the funnel</b> (drops from it change the reading). Open the tap once to push out the air bubble from the nozzle. Note the initial reading (usually 0.0) at the <b>upper meniscus</b>, eye level.</li>
+<li><b>Pipette:</b> rinse with the oxalic acid / Mohr's salt solution. Suck up past the 10 mL mark, close top with your <b>index finger (never thumb)</b>, let it drop to the mark, then drain into a washed conical flask. <b>Don't blow out</b> the last drop.</li>
+<li>Add <b>1 test tube (~7–10 mL) dilute H₂SO₄</b> to the flask.</li>
+<li><b>Oxalic acid only:</b> heat the flask to <b>60–70 °C</b> (till vapours just start, don't boil). Mohr's salt: <b>no heating</b>.</li>
+<li>Put the flask on a <b>white tile</b>. Run KMnO₄ in while swirling. At first the pink vanishes fast. Near the end it vanishes slowly → go <b>drop by drop</b>.</li>
+<li>Stop at the first drop that gives a <b>light pink that stays ~30 s</b>. Note final reading. Volume used = final − initial.</li>
+<li>Repeat until you get <b>3 concordant readings</b> (same, or within 0.1 mL). The first run can be a quick rough one.</li>
+</ol>
+<div class="card warn"><b>For oxalic acid:</b> the first few drops decolourise slowly; then it speeds up. That's because Mn²⁺ formed acts as a catalyst (<b>autocatalysis</b>). Favourite viva question.</div>
+
+<h3>Observation table (copy this format)</h3>
+<div class="tw"><table>
+<tr><th>S.No.</th><th>Initial burette reading (mL)</th><th>Final burette reading (mL)</th><th>Volume of KMnO₄ used (mL)</th></tr>
+<tr><td>1</td><td>0.0</td><td>7.9</td><td>7.9</td></tr>
+<tr><td>2</td><td>8.0</td><td>16.0</td><td>8.0</td></tr>
+<tr><td>3</td><td>16.0</td><td>24.0</td><td>8.0</td></tr>
+</table></div>
+<p class="mute">Concordant reading = 8.0 mL (numbers from your Exp 21, oxalic acid).</p>
+
+<h2 id="tcalc">2. Titration maths (fill in the blanks)</h2>
+<div class="two">
+<div class="card"><b>Oxalic acid (your file)</b>
+<div class="eqblock">n₁M₁V₁ = n₂M₂V₂
+KMnO₄: n₁ = 5, V₁ = 8.0 mL, M₁ = ?
+Oxalic: n₂ = 2, M₂ = 1/50, V₂ = 10 mL
+
+5 × M₁ × 8.0 = 2 × (1/50) × 10
+M₁ = 0.4 / 40 = 0.01 M
+
+Strength = 0.01 × 158 = 1.58 g/L</div></div>
+<div class="card"><b>Mohr's salt (your file)</b>
+<div class="eqblock">KMnO₄: n₁ = 5, V₁ = 9.8 mL
+Mohr's: n₂ = 1, M₂ = 1/20, V₂ = 10 mL
+
+5 × M₁ × 9.8 = 1 × (1/20) × 10
+M₁ = 0.5 / 49 = 0.0102 M
+
+Strength = 0.0102 × 158 = 1.612 g/L</div></div>
+</div>
+
+<div class="card tip"><b>Shortcut that always works:</b><br>
+Oxalic: <code>M(KMnO₄) = 2 × M₂ × V₂ / (5 × V₁)</code><br>
+Mohr's: <code>M(KMnO₄) = M₂ × V₂ / (5 × V₁)</code><br>
+Strength of anything = <code>Molarity × Molar mass</code> (g/L)</div>
+
+<h3>"Percentage" / reverse questions</h3>
+<p>Sometimes the question is flipped: KMnO₄ strength is given and you find the <b>oxalic acid / Mohr's salt</b> strength, or the <b>% purity</b> of a sample.</p>
+<div class="eqblock">Reverse:   M₂ = (5 × M₁ × V₁) / (n₂ × V₂)      → strength = M₂ × 126 (oxalic) or × 392 (Mohr's)
+
+% purity = (strength you found ÷ strength given on the bottle) × 100
+
+Example: you dissolved 6.3 g/L impure oxalic acid. Titration says only 5.67 g/L is real.
+% purity = 5.67 / 6.3 × 100 = 90 %</div>
+
+<h3>Precautions (write 4–5)</h3>
+<ol class="steps">
+<li>Remove the funnel from the burette after filling.</li>
+<li>No air bubble in the burette nozzle.</li>
+<li>Read the <b>upper</b> meniscus for KMnO₄ (dark), eye at the same level.</li>
+<li>Never close the pipette with the thumb; never pipette hot or corrosive liquids by mouth.</li>
+<li>Don't blow out the last drop from the pipette.</li>
+<li>Oxalic acid: heat to 60–70 °C only. Mohr's salt: never heat.</li>
+<li>Add KMnO₄ dropwise near the end point; swirl constantly.</li>
+</ol>
+
+<!-- ============ SALT ============ -->
+<h2 id="salt">3. Salt analysis (8 marks)</h2>
+<p>Every salt = <b>acidic radical (anion, −)</b> + <b>basic radical (cation, +)</b>. Example: NH₄Cl = NH₄⁺ + Cl⁻. You test in a fixed order and stop when something shows up, then <b>confirm</b> it.</p>
+
+<div class="mmwrap"><ul class="mm"><li><div class="n r">Salt analysis</div>
+<ul>
+<li><div class="n a"><b>1. Preliminary</b>colour · smell · solubility</div>
+  <ul>
+  <li><div class="n c"><b>White</b>Cu²⁺, Fe²⁺, Fe³⁺, Mn²⁺, Ni²⁺, Co²⁺ absent</div></li>
+  <li><div class="n c"><b>Blue/green</b>Cu²⁺ · Light green Fe²⁺ · Yellow-brown Fe³⁺ · Light pink Mn²⁺</div></li>
+  <li><div class="n c"><b>Smell</b>Ammonia → NH₄⁺ · Vinegar → CH₃COO⁻ · Rotten egg → S²⁻</div></li>
+  </ul></li>
+<li><div class="n a"><b>2. Anion</b>(acid radical)</div>
+  <ul>
+  <li><div class="n c"><b>dil. H₂SO₄</b>CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻</div></li>
+  <li><div class="n c"><b>conc. H₂SO₄ (+heat)</b>Cl⁻, Br⁻, I⁻, NO₃⁻, CH₃COO⁻, C₂O₄²⁻</div></li>
+  <li><div class="n c"><b>Independent</b>SO₄²⁻ (BaCl₂), PO₄³⁻ (ammonium molybdate)</div></li>
+  </ul></li>
+<li><div class="n a"><b>3. Cation</b>(basic radical). Groups 0 → VI in order</div>
+  <ul>
+  <li><div class="n d"><b>0: NH₄⁺</b>salt + conc NaOH heat → NH₃</div></li>
+  <li><div class="n d"><b>I: Pb²⁺</b>dil HCl → white ppt</div></li>
+  <li><div class="n d"><b>II: Cu²⁺, As³⁺</b>dil HCl + H₂S → black/yellow</div></li>
+  <li><div class="n d"><b>III: Fe³⁺, Al³⁺</b>NH₄Cl + NH₄OH → brown/white gel</div></li>
+  <li><div class="n d"><b>IV: Zn²⁺, Mn²⁺, Ni²⁺, Co²⁺</b>NH₄Cl + NH₄OH + H₂S</div></li>
+  <li><div class="n d"><b>V: Ba²⁺, Sr²⁺, Ca²⁺</b>NH₄Cl + NH₄OH + (NH₄)₂CO₃ → white</div></li>
+  <li><div class="n d"><b>VI: Mg²⁺</b>NH₄Cl + NH₄OH + phosphate → white</div></li>
+  </ul></li>
+<li><div class="n a"><b>4. Result</b>"Given salt contains __ as acidic radical and __ as basic radical"</div></li>
+</ul></li></ul></div>
+<p class="mmhint">↔ swipe sideways</p>
+
+<div class="card tip"><b>Memory trick for cation groups 0 → VI:</b><br>
+<b>N</b>ew <b>P</b>layers <b>C</b>an <b>A</b>lways <b>F</b>ind <b>A</b> <b>Z</b>ebra <b>M</b>aking <b>N</b>oise <b>C</b>onstantly, <b>B</b>ut <b>S</b>till <b>C</b>alm <b>M</b>an<br>
+<span class="mute">NH₄ | Pb | Cu As | Fe Al | Zn Mn Ni Co | Ba Sr Ca | Mg</span></div>
+
+<h3 id="anion">Anions: tests and confirmations</h3>
+<div class="tw"><table>
+<tr><th>Step</th><th>What you see</th><th>Means</th><th>Confirm with</th><th>Confirm result</th></tr>
+<tr><td rowspan="4">Salt + <b>dil. H₂SO₄</b></td><td>Brisk effervescence, colourless odourless gas, lime water milky</td><td>CO₃²⁻</td><td>Salt soln + MgSO₄</td><td>White ppt</td></tr>
+<tr><td>Rotten egg smell gas, lead acetate paper turns black</td><td>S²⁻</td><td>Sodium nitroprusside</td><td>Purple/violet colour</td></tr>
+<tr><td>Suffocating smell (burning sulphur), acidified K₂Cr₂O₇ paper turns green</td><td>SO₃²⁻</td><td>BaCl₂</td><td>White ppt soluble in dil HCl</td></tr>
+<tr><td>Light brown fumes, KI-starch paper turns blue</td><td>NO₂⁻</td><td>KI + starch + acetic acid</td><td>Blue colour</td></tr>
+<tr><td rowspan="6">Salt + <b>conc. H₂SO₄</b>, heat</td><td>Colourless pungent gas, white fumes with NH₄OH rod</td><td>Cl⁻</td><td>① AgNO₃ (after dil HNO₃)<br>② Chromyl chloride test</td><td>① White ppt <b>soluble</b> in NH₄OH<br>② Orange-red vapours → into NaOH yellow → + acetic acid + lead acetate → yellow ppt</td></tr>
+<tr><td>Reddish-brown vapours, starch paper yellow</td><td>Br⁻</td><td>① AgNO₃<br>② Cl₂ water + CS₂/CCl₄</td><td>① Pale yellow ppt, <b>partly</b> soluble in NH₄OH<br>② Orange/brown layer</td></tr>
+<tr><td>Violet vapours, starch paper blue</td><td>I⁻</td><td>① AgNO₃<br>② Cl₂ water + CS₂</td><td>① Yellow ppt, <b>insoluble</b> in NH₄OH<br>② Violet layer</td></tr>
+<tr><td>Brown fumes, get darker with paper ball / copper turnings</td><td>NO₃⁻</td><td>Brown ring test: salt soln + fresh FeSO₄, conc H₂SO₄ slowly down the side</td><td>Brown ring at the junction</td></tr>
+<tr><td>Vinegar smell</td><td>CH₃COO⁻</td><td>① Rub with oxalic acid + drop of water<br>② Neutral FeCl₃</td><td>① Vinegar smell<br>② Deep red colour; boil → reddish-brown ppt</td></tr>
+<tr><td>Colourless gas (CO + CO₂), lime water milky, CO burns blue</td><td>C₂O₄²⁻</td><td>① CaCl₂ soln<br>② KMnO₄ test</td><td>① White ppt<br>② Ppt in dil H₂SO₄ + warm, decolourises KMnO₄ pink</td></tr>
+<tr><td rowspan="2"><b>Independent</b> (nothing came in dil/conc)</td><td>Salt soln + BaCl₂ → white ppt insoluble in conc HCl/HNO₃</td><td>SO₄²⁻</td><td>Lead acetate</td><td>White ppt soluble in hot ammonium acetate</td></tr>
+<tr><td>—</td><td>PO₄³⁻</td><td>Salt + conc HNO₃, boil, + ammonium molybdate</td><td><b>Canary yellow</b> ppt</td></tr>
+</table></div>
+
+<h3 id="cation">Cations: group by group</h3>
+<p><b>Original solution (O.S.)</b> = salt dissolved in distilled water (if it won't dissolve, use dil. HCl).</p>
+<div class="tw"><table>
+<tr><th>Group</th><th>Ions</th><th>Group reagent</th><th>Ppt</th><th>Confirmatory test</th></tr>
+<tr><td>0</td><td>NH₄⁺</td><td>Solid salt + conc NaOH, heat</td><td>Smell of ammonia</td><td>① Rod dipped in conc HCl → <b>white fumes</b> (NH₄Cl)<br>② Gas into Nessler's reagent → <b>brown ppt</b></td></tr>
+<tr><td>I</td><td>Pb²⁺</td><td>O.S. + dil HCl</td><td>White ppt (PbCl₂)</td><td>Dissolve ppt in hot water, split in 3:<br>cool → white crystals · + KI → <b>yellow</b> ppt · + K₂CrO₄ → <b>yellow</b> ppt</td></tr>
+<tr><td>II</td><td>Cu²⁺, As³⁺ (Pb²⁺)</td><td>O.S. + dil HCl + H₂S gas</td><td>Cu: <b>black</b> CuS · As: <b>yellow</b></td><td>Cu²⁺: + NH₄OH → <b>deep blue</b>; + K₄[Fe(CN)₆] (acetic acid) → <b>chocolate brown</b> ppt</td></tr>
+<tr><td>III</td><td>Fe³⁺, Al³⁺</td><td>O.S. + few drops conc HNO₃, boil · + solid NH₄Cl + NH₄OH (excess)</td><td>Fe: <b>reddish-brown</b> · Al: <b>gelatinous white</b></td><td>Al³⁺: <b>Lake test</b>: ppt in dil HCl + blue litmus + NH₄OH dropwise → <b>blue lake floating</b> in colourless soln<br>Fe³⁺: K₄[Fe(CN)₆] → <b>Prussian blue</b>; KCNS → <b>blood red</b></td></tr>
+<tr><td>IV</td><td>Zn²⁺, Mn²⁺, Ni²⁺, Co²⁺</td><td>Group III soln + H₂S</td><td>Zn: <b>dull white</b> · Mn: buff/flesh · Ni, Co: black</td><td>Zn²⁺: dissolve in dil HCl, boil off H₂S. + NaOH → white ppt soluble in excess. + K₄[Fe(CN)₆] → <b>bluish-white</b> ppt<br>Ni²⁺: DMG → red-rose ppt · Mn²⁺: NaOH → white turning brown</td></tr>
+<tr><td>V</td><td>Ba²⁺, Sr²⁺, Ca²⁺</td><td>O.S. + NH₄Cl + NH₄OH + (NH₄)₂CO₃</td><td>White ppt (carbonates)</td><td>Dissolve in hot dil acetic acid, then:<br>Ba²⁺: K₂CrO₄ → <b>yellow</b> ppt; flame <b>apple/grassy green</b><br>Sr²⁺: (NH₄)₂SO₄ → white ppt; flame <b>crimson red</b><br>Ca²⁺: ammonium oxalate → white ppt; flame <b>brick red</b></td></tr>
+<tr><td>VI</td><td>Mg²⁺</td><td>O.S. + NH₄Cl + NH₄OH + (NH₄)₂HPO₄ / Na₂HPO₄</td><td>White crystalline ppt</td><td>Charcoal cavity + cobalt nitrate → <b>pink mass</b></td></tr>
+</table></div>
+<div class="card warn"><b>Flame test how-to:</b> make a paste of salt + conc HCl, dip a clean platinum wire (or glass rod), hold in the non-luminous flame. Look at the colour through the first flash.</div>
+
+<h3 id="my10">Your 10 record salts (examiner picks from these)</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Salt</th><th>Anion → how you caught it</th><th>Cation → how you caught it</th></tr>
+<tr><td>1</td><td>NH₄Br</td><td>Br⁻: conc H₂SO₄ red-brown vapours; AgNO₃ light yellow ppt; Cl₂ water + CS₂ orange</td><td>NH₄⁺: ammonia smell, white fumes with HCl rod, Nessler's brown ppt</td></tr>
+<tr><td>2</td><td>(CH₃COO)₂Pb</td><td>CH₃COO⁻: vinegar smell; oxalic acid paste; neutral FeCl₃ red, boil → brown ppt</td><td>Pb²⁺: dil HCl white ppt; KI yellow; K₂CrO₄ yellow</td></tr>
+<tr><td>3</td><td>Al₂(SO₄)₃</td><td>SO₄²⁻: BaCl₂ white ppt insoluble in HNO₃; lead acetate white ppt</td><td>Al³⁺: gelatinous white in group III; blue lake test</td></tr>
+<tr><td>4</td><td>ZnCl₂</td><td>Cl⁻: conc H₂SO₄ pungent gas; AgNO₃ white ppt soluble in NH₄OH; chromyl chloride</td><td>Zn²⁺: dull white ppt in group IV; NaOH ppt soluble in excess; K₄[Fe(CN)₆] bluish-white</td></tr>
+<tr><td>5</td><td>Ba(NO₃)₂</td><td>NO₃⁻: brown fumes with Cu turnings; brown ring</td><td>Ba²⁺: group V white ppt; K₂CrO₄ yellow; apple-green flame</td></tr>
+<tr><td>6</td><td>SrCl₂</td><td>Cl⁻ (as above)</td><td>Sr²⁺: group V; (NH₄)₂SO₄ white ppt; crimson flame</td></tr>
+<tr><td>7</td><td>(NH₄)₃PO₄</td><td>PO₄³⁻: ammonium molybdate canary yellow</td><td>NH₄⁺ (as above)</td></tr>
+<tr><td>8</td><td>MgCO₃</td><td>CO₃²⁻: dil H₂SO₄ brisk effervescence, lime water milky; MgSO₄ white ppt</td><td>Mg²⁺: group VI phosphate white ppt; charcoal cavity pink mass</td></tr>
+<tr><td>9</td><td>(NH₄)₂C₂O₄</td><td>C₂O₄²⁻: conc H₂SO₄ effervescence; CaCl₂ white ppt; decolourises KMnO₄</td><td>NH₄⁺ (as above)</td></tr>
+<tr><td>10</td><td>Ca₃(PO₄)₂</td><td>PO₄³⁻: ammonium molybdate canary yellow</td><td>Ca²⁺: group V; ammonium oxalate white ppt; brick-red flame</td></tr>
+</table></div>
+
+<details><summary>Key equations for the salts (tap)</summary>
+<div class="eqblock">NH₄Cl + NaOH → NaCl + H₂O + NH₃↑         NH₃ + HCl → NH₄Cl (white fumes)
+2K₂[HgI₄] + NH₃ + 3KOH → H₂N·HgO·HgI↓ (brown) + 7KI + 2H₂O     (Nessler's)
+NaCl + AgNO₃ → AgCl↓ (white) + NaNO₃       AgCl + 2NH₄OH → [Ag(NH₃)₂]Cl + 2H₂O
+4NaCl + K₂Cr₂O₇ + 6H₂SO₄ → 2CrO₂Cl₂ (orange-red) + 2KHSO₄ + 4NaHSO₄ + 3H₂O
+CrO₂Cl₂ + 4NaOH → Na₂CrO₄ + 2NaCl + 2H₂O    Na₂CrO₄ + (CH₃COO)₂Pb → PbCrO₄↓ (yellow)
+6FeSO₄ + 3H₂SO₄ + 2HNO₃ → 3Fe₂(SO₄)₃ + 4H₂O + 2NO
+FeSO₄ + NO + 5H₂O → [Fe(H₂O)₅NO]SO₄  (brown ring)
+BaCl₂ + Na₂SO₄ → BaSO₄↓ (white) + 2NaCl
+(CH₃COO)₂Pb + 2KI → PbI₂↓ (yellow) + 2CH₃COOK
+(CH₃COO)₂Pb + K₂CrO₄ → PbCrO₄↓ (yellow) + 2CH₃COOK
+AlCl₃ + 3NH₄OH → Al(OH)₃↓ (white gel) + 3NH₄Cl
+ZnCl₂ + 2NaOH → Zn(OH)₂↓ ; Zn(OH)₂ + 2NaOH → Na₂ZnO₂ + 2H₂O
+2Zn²⁺ + K₄[Fe(CN)₆] → Zn₂[Fe(CN)₆]↓ (bluish white) + 4K⁺
+BaCO₃ + 2CH₃COOH → (CH₃COO)₂Ba + H₂O + CO₂     (CH₃COO)₂Ba + K₂CrO₄ → BaCrO₄↓ (yellow)
+MgCl₂ + NH₄OH + Na₂HPO₄ → Mg(NH₄)PO₄↓ (white) + 2NaCl + H₂O
+(NH₄)₂C₂O₄ + CaCl₂ → CaC₂O₄↓ (white) + 2NH₄Cl
+(NH₄)₃PO₄ + 12(NH₄)₂MoO₄ + 24HNO₃ → (NH₄)₃PO₄·12MoO₃↓ (canary yellow) + 24NH₄NO₃ + 12H₂O</div>
+</details>
+
+<!-- ============ FUNCTIONAL GROUPS ============ -->
+<h2 id="fg">4. Functional group test (6 marks)</h2>
+<p>You get a liquid/solid organic compound. You find which group it has. Do the tests <b>in this order</b> and stop when one is positive, then do a second test to confirm.</p>
+
+<div class="mmwrap"><ul class="mm"><li><div class="n r">Unknown organic compound</div>
+<ul>
+<li><div class="n a"><b>Blue litmus → red?</b>acidic</div>
+  <ul>
+  <li><div class="n c"><b>+ NaHCO₃ fizz (CO₂)</b>→ <b>Carboxylic acid</b> –COOH. Confirm: ester test (fruity smell)</div></li>
+  <li><div class="n c"><b>No fizz, + neutral FeCl₃ violet</b>→ <b>Phenol</b>. Confirm: Liebermann's / Br₂ water white ppt</div></li>
+  </ul></li>
+<li><div class="n a"><b>Red litmus → blue? dissolves in dil HCl?</b></div>
+  <ul><li><div class="n c"><b>Amine</b> –NH₂. Confirm: azo-dye (orange-red) / carbylamine (foul smell)</div></li></ul></li>
+<li><div class="n a"><b>Neutral</b>: + 2,4-DNP</div>
+  <ul>
+  <li><div class="n c"><b>Orange-yellow ppt</b>→ Carbonyl (C=O)</div>
+    <ul>
+    <li><div class="n d"><b>Tollens' silver mirror / Fehling's red ppt</b>→ <b>Aldehyde</b></div></li>
+    <li><div class="n d"><b>Both negative; Na-nitroprusside red</b>→ <b>Ketone</b></div></li>
+    </ul></li>
+  <li><div class="n c"><b>No ppt, + CAN → red</b>→ <b>Alcohol</b>. Confirm: ester test / Na metal fizz</div></li>
+  </ul></li>
+<li><div class="n a"><b>Br₂ water decolourised</b>→ unsaturation (C=C)</div></li>
+</ul></li></ul></div>
+<p class="mmhint">↔ swipe sideways</p>
+
+<div class="tw"><table>
+<tr><th>Group</th><th>Test</th><th>How</th><th>Positive result</th></tr>
+<tr><td rowspan="2">Unsaturation</td><td>Bromine water</td><td>0.2 mL compound in CCl₄/water + Br₂ water dropwise</td><td>Brown colour <b>disappears</b></td></tr>
+<tr><td>Baeyer's</td><td>+ dilute alkaline KMnO₄</td><td>Pink colour disappears</td></tr>
+<tr><td rowspan="3">Alcohol –OH</td><td>Ceric ammonium nitrate (CAN)</td><td>1 mL compound + few drops CAN, shake</td><td><b>Red / orange-red</b> colour</td></tr>
+<tr><td>Ester test</td><td>1 mL + 1 mL acetic acid + 2–3 drops conc H₂SO₄, warm on water bath, pour into water</td><td><b>Fruity smell</b></td></tr>
+<tr><td>Sodium metal</td><td>Dry compound + small piece of Na</td><td>Effervescence (H₂)</td></tr>
+<tr><td rowspan="3">Phenol</td><td>Neutral FeCl₃</td><td>2–3 drops aq. FeCl₃ to compound</td><td><b>Violet</b> colour</td></tr>
+<tr><td>Liebermann's</td><td>Compound + NaNO₂ + conc H₂SO₄ → red/brown, + water red, + NaOH</td><td>Deep <b>blue/green</b></td></tr>
+<tr><td>Bromine water</td><td>+ Br₂ water</td><td><b>White ppt</b> (2,4,6-tribromophenol)</td></tr>
+<tr><td>Carbonyl (both)</td><td>2,4-DNP</td><td>0.2 mL compound + 2–3 mL 2,4-DNP, shake</td><td><b>Orange-yellow ppt</b></td></tr>
+<tr><td rowspan="3">Aldehyde –CHO</td><td>Tollens'</td><td>1 mL + 1 mL fresh Tollens', warm on water bath</td><td><b>Silver mirror</b></td></tr>
+<tr><td>Fehling's</td><td>1 mL Fehling A + 1 mL Fehling B + compound, warm</td><td><b>Red ppt</b> (Cu₂O). Only <b>aliphatic</b> aldehydes</td></tr>
+<tr><td>Schiff's</td><td>+ Schiff's reagent</td><td>Pink/magenta</td></tr>
+<tr><td>Ketone C=O</td><td>Sodium nitroprusside</td><td>Crystal of Na-nitroprusside in 1 mL water + 0.5 mL compound + NaOH dropwise</td><td><b>Red</b> colour (Tollens/Fehling negative)</td></tr>
+<tr><td rowspan="3">Carboxylic acid</td><td>Litmus</td><td>Moist blue litmus</td><td>Turns red</td></tr>
+<tr><td>NaHCO₃</td><td>Pinch NaHCO₃ + compound</td><td><b>Brisk effervescence</b> of CO₂</td></tr>
+<tr><td>Ester test</td><td>+ ethanol + conc H₂SO₄, warm</td><td>Fruity smell</td></tr>
+<tr><td rowspan="2">Amine –NH₂</td><td>Azo dye (aromatic 1°)</td><td>A: compound in dil HCl · B: aq NaNO₂ · C: β-naphthol in NaOH. All in ice. B → A, then → C</td><td><b>Orange-red</b> dye/ppt</td></tr>
+<tr><td>Carbylamine (1° only)</td><td>+ CHCl₃ + alc. KOH, warm</td><td><b>Foul smell</b> (isocyanide)</td></tr>
+</table></div>
+
+<details><summary>Reactions to write (tap)</summary>
+<div class="eqblock">CAN:     2ROH + (NH₄)₂Ce(NO₃)₆ → [Ce(NO₃)₄(ROH)₂] (red) + 2NH₄NO₃
+Ester:   RCOOH + C₂H₅OH --conc H₂SO₄--> RCOOC₂H₅ (fruity) + H₂O
+NaHCO₃:  RCOOH + NaHCO₃ → RCOONa + H₂O + CO₂↑
+FeCl₃:   6C₆H₅OH + FeCl₃ → [Fe(OC₆H₅)₆]³⁻ (violet) + 3H⁺ + 3HCl
+2,4-DNP: R₂C=O + H₂N–NH–C₆H₃(NO₂)₂ → R₂C=N–NH–C₆H₃(NO₂)₂ (orange ppt) + H₂O
+Tollens: RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag↓ (mirror) + 4NH₃ + 2H₂O
+Fehling: RCHO + 2Cu²⁺ + 5OH⁻ → RCOO⁻ + Cu₂O↓ (red) + 3H₂O
+Azo dye: C₆H₅NH₂ + NaNO₂ + 2HCl --0–5 °C--> C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O
+         C₆H₅N₂⁺Cl⁻ + β-naphthol (NaOH) → orange-red azo dye
+Carbyl.: RNH₂ + CHCl₃ + 3KOH → RNC (foul) + 3KCl + 3H₂O</div>
+</details>
+
+<details><summary>Extra chemical tests from your notes (Lucas, iodoform, Hinsberg)</summary>
+<ul>
+<li><b>Lucas (1°/2°/3° alcohol):</b> conc HCl + anhydrous ZnCl₂. 3° → turbidity <b>immediately</b>; 2° → in 5–7 min; 1° → no turbidity at room temp.</li>
+<li><b>Iodoform:</b> I₂ + NaOH → <b>yellow ppt</b> CHI₃. Given by CH₃CO– (methyl ketones, acetaldehyde) and CH₃CH(OH)– (ethanol, 2° alcohols like propan-2-ol). Acetaldehyde is the only aldehyde, ethanol the only 1° alcohol that give it.</li>
+<li><b>Hinsberg (1°/2°/3° amine):</b> benzenesulphonyl chloride. 1° → product <b>soluble in alkali</b>; 2° → product <b>insoluble</b>; 3° → no reaction.</li>
+<li>Tollens/Fehling table: <b>aliphatic aldehyde</b> both ✓ · <b>aromatic aldehyde</b> (benzaldehyde) Tollens ✓, Fehling ✗ · <b>ketone</b> both ✗.</li>
+<li>HCOOH (formic acid) also gives silver mirror with Tollens' (it has an aldehyde-like H).</li>
+<li>Aniline + Br₂ water → white ppt (2,4,6-tribromoaniline).</li>
+</ul>
+</details>
+
+<h3 id="food">Food tests: carbohydrates, proteins, fats (Exp 18)</h3>
+<div class="tw"><table>
+<tr><th>Nutrient</th><th>Test</th><th>How</th><th>Positive</th></tr>
+<tr><td rowspan="4">Carbohydrate</td><td>Molisch's</td><td>Sugar soln + few drops Molisch (α-naphthol in alcohol), then conc H₂SO₄ slowly down side</td><td><b>Purple/violet ring</b> at junction</td></tr>
+<tr><td>Fehling's</td><td>Sugar soln + Fehling A + B, boil in water bath</td><td><b>Brick-red ppt</b> → reducing sugar</td></tr>
+<tr><td>Tollens'</td><td>+ ammoniacal AgNO₃, water bath 10 min</td><td>Silver mirror → reducing sugar</td></tr>
+<tr><td>Iodine</td><td>+ iodine solution</td><td>Blue-black → starch</td></tr>
+<tr><td rowspan="3">Protein</td><td>Xanthoproteic</td><td>2 mL egg albumin + conc HNO₃, heat</td><td><b>Yellow</b> ppt (orange with NH₄OH)</td></tr>
+<tr><td>Ninhydrin</td><td>Albumin + 3–4 drops ninhydrin, heat</td><td><b>Intense blue/violet</b></td></tr>
+<tr><td>Biuret</td><td>+ NaOH + dil CuSO₄</td><td>Violet colour</td></tr>
+<tr><td rowspan="2">Fat/oil</td><td>Translucent spot</td><td>Press sample in a fold of filter paper</td><td>Greasy <b>translucent spot</b></td></tr>
+<tr><td>Solubility</td><td>Shake with water, alcohol, chloroform</td><td>Insoluble in water, dissolves in chloroform (alcohol on heating)</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Food</th><th>Molisch</th><th>Fehling</th><th>Tollens</th><th>Xanthoproteic</th><th>Ninhydrin</th><th>Spot</th></tr>
+<tr><td>Glucose</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+<tr><td>Sucrose</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr>
+<tr><td>Egg albumin</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td><td>✗</td></tr>
+<tr><td>Oil</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+</table></div>
+<p class="mute">Sucrose is a <b>non-reducing</b> sugar (no free –CHO/C=O), so Fehling and Tollens are negative.</p>
+
+<!-- ============ PREPARATIONS ============ -->
+<h2 id="prep">5. Preparations: Mohr's salt and potash alum (Exp 19–20)</h2>
+<div class="two">
+<div class="card"><b>Mohr's salt</b> FeSO₄·(NH₄)₂SO₄·6H₂O
+<ul>
+<li>Equimolar FeSO₄·7H₂O + (NH₄)₂SO₄ in hot water with 2–3 mL dil H₂SO₄ (stops hydrolysis of FeSO₄).</li>
+<li>Use boiled water (removes dissolved air so Fe²⁺ doesn't oxidise to Fe³⁺).</li>
+<li>Filter, concentrate to crystallisation point, cool slowly.</li>
+<li>Wash crystals with a little alcohol, dry between filter papers.</li>
+<li>Result: <b>light green, monoclinic</b> crystals.</li>
+<li>Don't heat too long → Fe²⁺ oxidises to Fe³⁺ (turns yellow).</li>
+</ul>
+<div class="eqblock">FeSO₄·7H₂O + (NH₄)₂SO₄ → FeSO₄·(NH₄)₂SO₄·6H₂O + H₂O</div></div>
+<div class="card"><b>Potash alum (phitkari)</b> K₂SO₄·Al₂(SO₄)₃·24H₂O
+<ul>
+<li>K₂SO₄ (2.5 g) + Al₂(SO₄)₃ (10 g) in minimum water, 1 mL dil H₂SO₄ (stops hydrolysis of Al₂(SO₄)₃).</li>
+<li>Mix, concentrate, cool slowly, don't disturb.</li>
+<li>Wash with ice-cold water, dry between filter papers.</li>
+<li>Result: <b>colourless/white, transparent, octahedral</b> crystals.</li>
+<li>Both are <b>double salts</b>: in water they split fully into their ions (unlike complex salts).</li>
+</ul>
+<div class="eqblock">K₂SO₄ + Al₂(SO₄)₃·18H₂O + 6H₂O → K₂SO₄·Al₂(SO₄)₃·24H₂O</div></div>
+</div>
+
+<!-- ============ PROJECT ============ -->
+<h2 id="proj">6. Your project: % of acetic acid in vinegar</h2>
+<div class="mmwrap"><ul class="mm"><li><div class="n r">Acetic acid in vinegar</div>
+<ul>
+<li><div class="n a"><b>Idea</b>Acid–base titration: vinegar (weak acid) vs standard NaOH (strong base)</div></li>
+<li><div class="n a"><b>Reaction</b>CH₃COOH + NaOH → CH₃COONa + H₂O (1 : 1)</div></li>
+<li><div class="n a"><b>Indicator</b>Phenolphthalein. Colourless → light pink</div>
+  <ul><li><div class="n c"><b>Why not methyl orange?</b>End point is basic (pH ≈ 8–9). Phenolphthalein range 8.2–10 fits; methyl orange (3.1–4.4) doesn't.</div></li></ul></li>
+<li><div class="n a"><b>Setup</b>NaOH in burette · 10 mL diluted vinegar in flask</div>
+  <ul><li><div class="n c"><b>Why dilute vinegar 10×?</b>Too concentrated: would use a huge volume of NaOH; dilution gives readable volumes.</div></li></ul></li>
+<li><div class="n a"><b>Formula</b>M₁V₁ = M₂V₂ → strength = M × 60 g/L → % = g/L ÷ 10</div></li>
+<li><div class="n a"><b>Answer</b>Household vinegar ≈ 4–8 % acetic acid</div></li>
+</ul></li></ul></div>
+<p class="mmhint">↔ swipe sideways</p>
+
+<div class="card"><b>Calculation template (put your own readings from the report)</b>
+<div class="eqblock">Diluted vinegar: 10 mL vinegar made up to 100 mL  (dilution factor = 10)
+Pipetted 10 mL diluted vinegar, titrated with 0.1 M NaOH. Concordant = V mL
+
+M(diluted) × 10 = 0.1 × V          → M(diluted) = 0.01 V
+M(original vinegar) = 10 × M(diluted) = 0.1 V
+Strength = M × 60 g/L            (CH₃COOH molar mass = 60)
+% (w/v)  = strength ÷ 10
+
+e.g. V = 8.3 mL → M(dil) = 0.083 → M = 0.83 → 49.8 g/L → 4.98 % ≈ 5 %</div></div>
+<ul>
+<li><b>Vinegar</b> = dilute acetic acid (ethanoic acid), made by fermentation: sugar → ethanol (yeast), ethanol → acetic acid (<i>Acetobacter</i> bacteria, aerobic).</li>
+<li><b>Uses:</b> food preservative (pickles, sauces), flavouring, cleaning, ketchup.</li>
+<li><b>NaOH is not a primary standard</b> (hygroscopic, absorbs CO₂), so it's standardised against oxalic acid first.</li>
+<li>Acetic acid is a <b>weak</b> acid: it ionises only partly (Ka ≈ 1.8 × 10⁻⁵).</li>
+<li>Glacial acetic acid = pure (~100 %) acetic acid; freezes at 16.6 °C into ice-like crystals.</li>
+</ul>
+
+<!-- ============ LAST ============ -->
+<h2 id="last">7. Night-before checklist (read this twice)</h2>
+<ol class="steps">
+<li>KMnO₄ in burette, <b>upper meniscus</b>, self-indicator, colourless → <b>light pink</b>.</li>
+<li>Oxalic acid: <b>heat 60–70 °C</b>, n = 2, M = 126. Mohr's: <b>no heat</b>, n = 1, M = 392. KMnO₄: n = 5, M = 158.</li>
+<li><code>5 × M₁ × V₁ = n₂ × M₂ × V₂</code>; strength = M × 158.</li>
+<li>Dil H₂SO₄ only; never HCl or HNO₃.</li>
+<li>Salt: preliminary → dil H₂SO₄ → conc H₂SO₄ → independent (SO₄²⁻, PO₄³⁻) → cations 0 to VI.</li>
+<li>AgNO₃: Cl⁻ white (soluble NH₄OH), Br⁻ pale yellow (partly), I⁻ yellow (insoluble).</li>
+<li>Flames: Ba green, Sr crimson, Ca brick red.</li>
+<li>Nessler's → brown ppt (NH₄⁺). Brown ring → NO₃⁻. Canary yellow → PO₄³⁻. Blue lake → Al³⁺.</li>
+<li>Organic: litmus → NaHCO₃ → FeCl₃ → 2,4-DNP → Tollens/Fehling → CAN → Br₂ water.</li>
+<li>Project: phenolphthalein, NaOH, weak acid vs strong base, ~5 % acetic acid.</li>
+</ol>
+<p><a href="viva.html">→ Now go drill the viva questions</a></p>
+
+</main>
+<button class="themebtn" id="tb" type="button">◐ theme</button>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('tb');
+  try{var t=localStorage.getItem('chemTheme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+  b.onclick=function(){
+    var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var nx=cur==='dark'?'light':'dark';r.setAttribute('data-theme',nx);
+    try{localStorage.setItem('chemTheme',nx);}catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

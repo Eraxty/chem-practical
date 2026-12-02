@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem Viva Drill</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1f;--mute:#5f6368;--line:#d6d1c4;--acc:#7b3fe4;--chip:#efeaff;--ok:#0a7d62;--okbg:#e3f5ee;--no:#b4442a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c20;--ink:#ececf1;--mute:#a2a2ad;--line:#3d3d46;--acc:#b394ff;--chip:#2a2440;--ok:#4fd1a7;--okbg:#16302a;--no:#ff8a70}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1c1c20;--ink:#ececf1;--mute:#a2a2ad;--line:#3d3d46;--acc:#b394ff;--chip:#2a2440;--ok:#4fd1a7;--okbg:#16302a;--no:#ff8a70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:auto;padding:20px 16px 80px}
+h1{margin:0 0 4px;font-size:1.8rem}
+.mute{color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.86rem;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+input[type=search]{flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.95rem}
+button.b{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:.88rem;cursor:pointer}
+.prog{height:6px;background:var(--chip);border-radius:9px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.q.known{border-color:var(--ok);background:var(--okbg)}
+.qh{padding:12px 14px;cursor:pointer;display:flex;gap:10px}
+.qh .n{color:var(--mute);font-size:.8rem;min-width:28px;padding-top:2px}
+.qh .t{flex:1;font-weight:600}
+.tag{font-size:.7rem;background:var(--chip);border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:500;white-space:nowrap}
+.ans{display:none;padding:0 14px 12px 52px}
+.q.open .ans{display:block}
+.ans .act{margin-top:8px;display:flex;gap:8px}
+.ans .act button{font-size:.8rem;padding:4px 10px}
+.hot{color:var(--no);font-size:.75rem;font-weight:700;margin-left:4px}
+.themebtn{position:fixed;right:12px;bottom:12px;z-index:9;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 12px;font-size:.85rem}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Viva Drill</h1>
+  <div class="mute">Tap a question, say the answer out loud, then check. Mark the ones you know and the bar fills up. 🔥 = asked almost every year. <a href="easy.html">← easy notes</a> · <a href="salt-game.html">🎮 salt game</a></div>
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <div class="row">
+      <input type="search" id="s" placeholder="search… (e.g. meniscus, Nessler)">
+      <button class="b" id="shuf" type="button">🔀 Shuffle</button>
+      <button class="b" id="hide" type="button">Hide known</button>
+      <button class="b" id="openall" type="button">Show all answers</button>
+    </div>
+    <div class="prog"><i id="pg"></i></div>
+    <div class="mute" style="font-size:.8rem;margin-top:4px" id="cnt"></div>
+  </div>
+  <div id="list"></div>
+</div>
+<button class="themebtn" id="tb" type="button">◐ theme</button>
+<script>
+var Q=[
+// ---------- TITRATION ----------
+["Titration","What is titration?","Finding the concentration of an unknown solution by reacting it with a solution of known concentration until the reaction is just complete.",1],
+["Titration","What is a titrant and what is a titrate (analyte)?","Titrant = solution in the burette (KMnO₄ in your case). Titrate/analyte = solution in the conical flask (oxalic acid / Mohr's salt)."],
+["Titration","What is a standard solution?","A solution whose concentration is exactly known.",1],
+["Titration","What is a primary standard? Give examples.","A pure, stable, non-hygroscopic substance whose solution can be made by direct weighing. Examples: oxalic acid, Mohr's salt, Na₂CO₃."],
+["Titration","Why is KMnO₄ not a primary standard?","It is not available pure (contains MnO₂) and its solution slowly decomposes in light. So we standardise it against oxalic acid or Mohr's salt.",1],
+["Titration","Why is NaOH not a primary standard?","It is hygroscopic (absorbs moisture) and absorbs CO₂ from air."],
+["Titration","Which indicator is used in KMnO₄ titrations?","None. KMnO₄ is a self-indicator: its purple colour disappears while it reacts, and the first excess drop gives pink.",1],
+["Titration","What is the end point in your titration?","Colourless to light permanent pink.",1],
+["Titration","What is the difference between end point and equivalence point?","Equivalence point: exactly equal equivalents have reacted (theoretical). End point: where the indicator changes colour (what we see). Ideally they coincide."],
+["Titration","Why is dilute H₂SO₄ added?","KMnO₄ acts as a strong oxidiser only in acidic medium (MnO₄⁻ → Mn²⁺, gains 5e⁻). Without enough acid, brown MnO₂ forms.",1],
+["Titration","Why not HCl to acidify?","KMnO₄ oxidises HCl to Cl₂, so some KMnO₄ is wasted and the reading is wrong.",1],
+["Titration","Why not HNO₃ to acidify?","HNO₃ is itself an oxidising agent and would oxidise the oxalic acid / Fe²⁺ too.",1],
+["Titration","Why is the oxalic acid solution heated to 60–70 °C?","The reaction between KMnO₄ and oxalic acid is very slow at room temperature. Heating speeds it up.",1],
+["Titration","Why not boil the oxalic acid?","Above ~80 °C oxalic acid starts to decompose (into CO, CO₂, H₂O), giving wrong results."],
+["Titration","Why is Mohr's salt solution NOT heated?","Fe²⁺ would get oxidised to Fe³⁺ by air on heating, so less Fe²⁺ would be left to react.",1],
+["Titration","What is autocatalysis? Where does it happen here?","When a product catalyses its own reaction. In KMnO₄ vs oxalic acid, the Mn²⁺ ions produced speed up the reaction, so the first few drops decolourise slowly and later ones fast.",1],
+["Titration","Why is dil H₂SO₄ added while preparing Mohr's salt solution?","To prevent hydrolysis of FeSO₄ (and slow its oxidation)."],
+["Titration","Which meniscus do you read for KMnO₄ and why?","Upper meniscus, because KMnO₄ is dark purple and the lower meniscus can't be seen clearly. Colourless solutions → lower meniscus.",1],
+["Titration","What are concordant readings?","Readings that are the same (or differ by ≤ 0.1 mL). We take them to make sure the result is accurate.",1],
+["Titration","Why is the burette rinsed with the solution it will hold?","Any water left inside would dilute the solution and change its concentration."],
+["Titration","Why is the conical flask NOT rinsed with the solution?","The pipette measures the exact amount; extra solution stuck in the flask would add more moles and spoil the result. Rinse only with water."],
+["Titration","Why remove the funnel from the burette after filling?","Drops falling from the funnel can change the burette reading."],
+["Titration","Why should there be no air bubble in the burette nozzle?","The bubble's volume gets counted as liquid used, giving a wrong reading."],
+["Titration","Why should the last drop in the pipette not be blown out?","The pipette is calibrated to deliver its volume leaving that drop behind."],
+["Titration","Why is a white tile placed under the flask?","So the colour change at the end point is easy to see."],
+["Titration","Why use a conical flask, not a beaker?","You can swirl it without splashing."],
+["Titration","What is the oxidation state of Mn in KMnO₄ and in the product?","+7 in KMnO₄ → +2 in Mn²⁺ (acidic medium)."],
+["Titration","What is the n-factor of KMnO₄ in acidic, neutral and basic medium?","Acidic 5 (→Mn²⁺), neutral/weakly basic 3 (→MnO₂), strongly basic 1 (→MnO₄²⁻)."],
+["Titration","n-factors of oxalic acid and Mohr's salt?","Oxalic acid 2 (C₂O₄²⁻ → 2CO₂). Mohr's salt 1 (Fe²⁺ → Fe³⁺).",1],
+["Titration","Molar masses you used?","KMnO₄ 158, hydrated oxalic acid (COOH)₂·2H₂O 126, Mohr's salt FeSO₄·(NH₄)₂SO₄·6H₂O 392.",1],
+["Titration","Formula of Mohr's salt and its IUPAC-ish name?","FeSO₄·(NH₄)₂SO₄·6H₂O, ferrous ammonium sulphate hexahydrate (ammonium iron(II) sulphate)."],
+["Titration","Why is Mohr's salt preferred over FeSO₄ as a standard?","FeSO₄ gets oxidised by air easily; Mohr's salt is more stable and not hygroscopic."],
+["Titration","What is molarity? Strength?","Molarity = moles of solute per litre of solution. Strength = grams per litre = molarity × molar mass.",1],
+["Titration","State the molarity equation you used.","n₁M₁V₁ = n₂M₂V₂ (n = n-factor). For KMnO₄ vs oxalic acid: 5M₁V₁ = 2M₂V₂.",1],
+["Titration","Which is the oxidising and which the reducing agent?","KMnO₄ is the oxidising agent; oxalic acid / Mohr's salt is the reducing agent."],
+["Titration","What type of titration is this?","Redox titration (permanganometry)."],
+["Titration","Why do the first drops of KMnO₄ sometimes give a brown colour?","Not enough acid (or too fast addition) → MnO₂ (brown) forms. Add more dil H₂SO₄."],
+["Titration","Why is the pink end point colour not permanent after a long time?","Excess KMnO₄ slowly reacts with dust/organic matter or decomposes; so take the colour that persists ~30 s."],
+// ---------- SALT ----------
+["Salt analysis","What is qualitative analysis?","Finding WHICH ions are present in a substance (not how much).",1],
+["Salt analysis","What are acidic and basic radicals?","Acidic radical = anion from the acid (Cl⁻, SO₄²⁻…). Basic radical = cation from the base (NH₄⁺, Pb²⁺…).",1],
+["Salt analysis","What is the group reagent of group I? Why only Pb²⁺ (Ag⁺, Hg₂²⁺) precipitate?","Dilute HCl. Only these chlorides are insoluble in cold water (low solubility product)."],
+["Salt analysis","Why is PbCl₂ ppt dissolved in hot water?","PbCl₂ is soluble in hot water; that separates it and lets us do confirmatory tests."],
+["Salt analysis","Group reagent of group II? Why is H₂S passed in acidic medium?","dil HCl + H₂S. HCl suppresses ionisation of H₂S (common ion H⁺), so [S²⁻] is low and only very low-Ksp sulphides (group II) precipitate.",1],
+["Salt analysis","Group reagent of group III? Why is NH₄Cl added with NH₄OH?","NH₄Cl + NH₄OH. NH₄Cl suppresses ionisation of NH₄OH (common ion NH₄⁺), so [OH⁻] stays low and only group III hydroxides (low Ksp) precipitate, not group IV–VI.",1],
+["Salt analysis","Why is conc HNO₃ added before group III?","To oxidise Fe²⁺ to Fe³⁺, because Fe(OH)₃ precipitates completely while Fe(OH)₂ doesn't."],
+["Salt analysis","Group reagent of group IV? Why H₂S in basic medium?","NH₄Cl + NH₄OH + H₂S. In basic medium H₂S ionises more, [S²⁻] is high, so the higher-Ksp sulphides (ZnS, MnS, NiS, CoS) precipitate."],
+["Salt analysis","Group reagent of group V?","NH₄Cl + NH₄OH + (NH₄)₂CO₃ → white carbonates of Ba²⁺, Sr²⁺, Ca²⁺."],
+["Salt analysis","Why is Mg²⁺ not precipitated in group V?","NH₄Cl suppresses [CO₃²⁻] so MgCO₃'s Ksp isn't exceeded."],
+["Salt analysis","Group reagent of group VI (Mg²⁺)?","NH₄Cl + NH₄OH + disodium hydrogen phosphate / (NH₄)₃PO₄ → white crystalline Mg(NH₄)PO₄."],
+["Salt analysis","What is group zero? How do you test it?","NH₄⁺. Heat salt with conc NaOH → ammonia smell; glass rod dipped in conc HCl gives white fumes of NH₄Cl.",1],
+["Salt analysis","What is Nessler's reagent? Result with NH₄⁺?","Alkaline solution of K₂[HgI₄] (potassium tetraiodomercurate(II)). With NH₃ gives a brown ppt (iodide of Millon's base).",1],
+["Salt analysis","Why is NH₄⁺ tested on the solid salt / before other groups?","We add NH₄Cl and NH₄OH as reagents in later groups, so NH₄⁺ must be tested on the original salt first."],
+["Salt analysis","What is the brown ring test? What is the brown ring?","Test for NO₃⁻: salt solution + freshly prepared FeSO₄, then conc H₂SO₄ slowly along the side → brown ring at the junction. The ring is [Fe(H₂O)₅(NO)]SO₄ (nitrosyl ferrous sulphate).",1],
+["Salt analysis","Why must FeSO₄ be freshly prepared for the brown ring test?","On standing Fe²⁺ is oxidised by air to Fe³⁺, which doesn't form the brown ring."],
+["Salt analysis","What is the chromyl chloride test? Is it for Cl⁻, Br⁻ or I⁻?","Only Cl⁻. Salt + K₂Cr₂O₇ + conc H₂SO₄, heat → orange-red CrO₂Cl₂ vapours → into NaOH gives yellow Na₂CrO₄ → + acetic acid + lead acetate gives yellow PbCrO₄.",1],
+["Salt analysis","Why don't bromides and iodides give chromyl chloride test?","They don't form CrOₓBr/CrOₓI compounds; Br₂/I₂ are liberated instead."],
+["Salt analysis","How does AgNO₃ distinguish Cl⁻, Br⁻, I⁻?","AgCl white, soluble in NH₄OH. AgBr pale yellow, partly soluble. AgI yellow, insoluble.",1],
+["Salt analysis","Why add dil HNO₃ before AgNO₃ test?","To decompose carbonates/sulphides etc. that would also give ppt with AgNO₃."],
+["Salt analysis","What is the layer colour test for Br⁻ and I⁻?","Salt soln + chlorine water + CS₂/CCl₄/CHCl₃, shake: Br⁻ → orange/brown layer; I⁻ → violet layer."],
+["Salt analysis","Lime water test? Which gas?","CO₂ turns lime water milky (CaCO₃). Excess CO₂ makes it clear again (soluble Ca(HCO₃)₂).",1],
+["Salt analysis","Test for carbonate?","Dil H₂SO₄ → brisk effervescence of colourless, odourless CO₂ turning lime water milky. Confirm: MgSO₄ gives white ppt."],
+["Salt analysis","Test for sulphate?","BaCl₂ → white ppt (BaSO₄) insoluble in conc HCl/HNO₃. Lead acetate → white ppt soluble in hot ammonium acetate.",1],
+["Salt analysis","Test for phosphate?","Salt + conc HNO₃, boil, + ammonium molybdate → canary yellow ppt of ammonium phosphomolybdate.",1],
+["Salt analysis","Test for acetate?","Vinegar smell with dil H₂SO₄ / oxalic acid paste. Neutral FeCl₃ → deep red colour; boiling gives reddish-brown ppt."],
+["Salt analysis","Test for oxalate?","CaCl₂ gives white ppt (CaC₂O₄); ppt dissolved in dil H₂SO₄ decolourises warm KMnO₄."],
+["Salt analysis","What is the lake test?","For Al³⁺: white ppt dissolved in dil HCl + blue litmus + NH₄OH dropwise → blue Al(OH)₃ 'lake' (adsorbed litmus) floating in colourless solution.",1],
+["Salt analysis","Confirm Zn²⁺?","Dull white ZnS in group IV. NaOH → white ppt soluble in excess (sodium zincate). K₄[Fe(CN)₆] → bluish-white ppt."],
+["Salt analysis","Confirm Pb²⁺?","KI → yellow PbI₂ (golden spangles on cooling hot solution); K₂CrO₄ → yellow PbCrO₄."],
+["Salt analysis","Confirm Cu²⁺?","Blue solution; NH₄OH → deep blue [Cu(NH₃)₄]²⁺; K₄[Fe(CN)₆] → chocolate brown ppt."],
+["Salt analysis","Confirm Fe³⁺?","K₄[Fe(CN)₆] → Prussian blue; KCNS → blood red colour."],
+["Salt analysis","Flame colours of Ba, Sr, Ca (and Cu, Na, K)?","Ba apple/grassy green, Sr crimson red, Ca brick red, Cu bluish-green, Na golden yellow, K lilac/violet.",1],
+["Salt analysis","Why is conc HCl used to make the paste in flame test?","Chlorides are the most volatile salts, so they vaporise in the flame and give clear colour."],
+["Salt analysis","Why is a platinum wire used in flame test?","It is inert and doesn't give its own colour to the flame."],
+["Salt analysis","Why does the flame show colour?","Heat excites electrons to higher levels; when they fall back they emit light of a specific wavelength (visible colour)."],
+["Salt analysis","What is the charcoal cavity test for Mg²⁺?","Salt heated in charcoal cavity, residue + cobalt nitrate, heated again → pink mass (MgO·CoO)."],
+["Salt analysis","What is 'original solution'?","Solution of the salt in distilled water (or dil HCl if insoluble) used for cation group tests."],
+["Salt analysis","Why is H₂S gas boiled off before group III?","Otherwise group IV sulphides would precipitate with group III when NH₄OH is added."],
+["Salt analysis","What is Kipp's apparatus used for?","To produce H₂S gas (FeS + dil H₂SO₄)."],
+["Salt analysis","What is the solubility product (Ksp)?","Product of ionic concentrations in a saturated solution. Ppt forms when the ionic product exceeds Ksp. All group separation depends on this.",1],
+["Salt analysis","What is the common ion effect?","Suppression of ionisation of a weak electrolyte by adding a strong electrolyte with a common ion (e.g., NH₄Cl suppresses NH₄OH).",1],
+["Salt analysis","Why is dil H₂SO₄ tested before conc H₂SO₄?","Dil H₂SO₄ decomposes salts of weaker/volatile acids (carbonates, sulphides, sulphites, nitrites). Conc H₂SO₄ is needed for stronger acids' salts (chlorides, nitrates…)."],
+["Salt analysis","What gas comes with paper ball / copper turnings and conc H₂SO₄ for nitrates?","Brown NO₂ gas becomes denser."],
+// ---------- ORGANIC ----------
+["Functional groups","What is a functional group?","An atom or group of atoms that decides the chemical properties of an organic compound (–OH, –CHO, –COOH, –NH₂…).",1],
+["Functional groups","Test for unsaturation?","Bromine water: red-brown colour disappears. Baeyer's test: pink alkaline KMnO₄ decolourised.",1],
+["Functional groups","What is Baeyer's reagent?","Cold, dilute, alkaline KMnO₄ solution."],
+["Functional groups","Test for alcohol?","Ceric ammonium nitrate → red colour. Ester test → fruity smell. Sodium metal → H₂ effervescence.",1],
+["Functional groups","What is Lucas reagent? What does it tell you?","Conc HCl + anhydrous ZnCl₂. 3° alcohol turbid immediately, 2° in 5–7 min, 1° no turbidity at room temp.",1],
+["Functional groups","Test for phenol?","Neutral FeCl₃ → violet colour. Bromine water → white ppt of 2,4,6-tribromophenol. Liebermann's nitroso test → deep blue/green.",1],
+["Functional groups","Why must FeCl₃ be neutral?","In acidic medium the violet complex doesn't form; in basic medium Fe(OH)₃ precipitates."],
+["Functional groups","Why is phenol acidic but alcohol not (to litmus)?","Phenoxide ion is stabilised by resonance, so phenol loses H⁺ more easily."],
+["Functional groups","Phenol turns blue litmus red but doesn't react with NaHCO₃. Why?","Phenol is a weaker acid than carbonic acid, so it can't liberate CO₂ from NaHCO₃. Carboxylic acids can."],
+["Functional groups","2,4-DNP test is for?","Carbonyl group (aldehydes and ketones): orange-yellow ppt of 2,4-dinitrophenylhydrazone.",1],
+["Functional groups","What is Tollens' reagent? Result?","Ammoniacal silver nitrate [Ag(NH₃)₂]⁺OH⁻. Aldehydes give a silver mirror.",1],
+["Functional groups","Why is Tollens' reagent freshly prepared?","On standing it can form explosive silver nitride/fulminate."],
+["Functional groups","What is Fehling's solution?","Fehling A = aq CuSO₄; Fehling B = alkaline sodium potassium tartrate (Rochelle salt). Mixed equally. Aliphatic aldehydes give red Cu₂O ppt.",1],
+["Functional groups","Why doesn't benzaldehyde give Fehling's test?","Aromatic aldehydes are weaker reducing agents; they reduce Tollens' but not Fehling's."],
+["Functional groups","How to distinguish aldehyde and ketone?","Tollens'/Fehling's/Schiff's: aldehydes positive, ketones negative. Ketone: sodium nitroprusside → red.",1],
+["Functional groups","Test for carboxylic acid?","NaHCO₃ → brisk effervescence (CO₂). Blue litmus → red. Ester test with ethanol → fruity smell.",1],
+["Functional groups","What is esterification? Role of conc H₂SO₄?","Acid + alcohol → ester + water. Conc H₂SO₄ is a catalyst and dehydrating agent (removes water, pushes reaction forward)."],
+["Functional groups","Test for amines?","Basic to litmus (red → blue), soluble in dil HCl. Aromatic 1°: azo-dye test → orange-red dye. 1° (any): carbylamine test → foul smell of isocyanide.",1],
+["Functional groups","Why is the azo-dye test done at 0–5 °C?","Benzenediazonium chloride is unstable and decomposes above 5 °C.",1],
+["Functional groups","What is diazotisation?","Aromatic 1° amine + NaNO₂ + HCl at 0–5 °C → diazonium salt."],
+["Functional groups","What is the carbylamine test? Who gives it?","1° amine + CHCl₃ + alc. KOH, warm → isocyanide with foul smell. Only 1° amines (aliphatic and aromatic)."],
+["Functional groups","What is Hinsberg's reagent?","Benzenesulphonyl chloride. Separates 1°, 2°, 3° amines: 1° product soluble in alkali, 2° insoluble, 3° no reaction."],
+["Functional groups","What is the iodoform test? Who gives it?","I₂ + NaOH → yellow CHI₃ ppt. Compounds with CH₃CO– or CH₃CH(OH)–: ethanol, acetaldehyde, acetone, methyl ketones, propan-2-ol."],
+["Functional groups","Why is aniline less basic than ammonia / aliphatic amines?","Lone pair on N is delocalised into the benzene ring, so it's less available to accept H⁺."],
+// ---------- FOOD ----------
+["Food tests","What is Molisch's test?","General test for carbohydrates: Molisch's reagent (α-naphthol in alcohol) + conc H₂SO₄ down the side → purple/violet ring.",1],
+["Food tests","What are reducing sugars? Examples.","Sugars with a free aldehyde/ketone group that reduce Fehling's/Tollens'. Glucose, fructose, maltose, lactose. Sucrose is non-reducing.",1],
+["Food tests","Why is sucrose non-reducing?","Its glycosidic bond links C1 of glucose and C2 of fructose, so no free carbonyl group is left."],
+["Food tests","Test for starch?","Iodine solution → blue-black colour."],
+["Food tests","Test for proteins?","Biuret (violet), xanthoproteic (yellow with conc HNO₃), ninhydrin (blue/violet), Millon's (red).",1],
+["Food tests","Why does skin turn yellow with conc HNO₃?","Xanthoproteic reaction: nitration of aromatic amino acids (tyrosine, tryptophan) in skin protein."],
+["Food tests","Test for fats/oils?","Translucent greasy spot on filter paper; insoluble in water, soluble in chloroform; acrolein test (pungent smell on heating with KHSO₄)."],
+["Food tests","What is denaturation of protein?","Loss of the protein's 3D structure (2°/3°) by heat or acid, e.g., boiling an egg; primary structure remains."],
+// ---------- PREPS ----------
+["Preparations","What is a double salt? Example.","Two simple salts crystallised together in fixed ratio; in water it fully dissociates into its simple ions. Mohr's salt, potash alum.",1],
+["Preparations","Double salt vs complex salt?","Double salt dissociates completely (tests for all ions). Complex salt keeps its complex ion intact, e.g., K₄[Fe(CN)₆] doesn't give Fe²⁺ tests."],
+["Preparations","Why add dil H₂SO₄ when preparing Mohr's salt / potash alum?","To prevent hydrolysis of FeSO₄ / Al₂(SO₄)₃.",1],
+["Preparations","Colour and shape of Mohr's salt crystals?","Light (pale) green, monoclinic."],
+["Preparations","Colour and shape of potash alum crystals?","Colourless/white, transparent, octahedral."],
+["Preparations","Why is the solution cooled slowly?","Slow cooling gives big, well-shaped crystals; fast cooling gives tiny ones."],
+["Preparations","Why not heat Mohr's salt solution for long?","Fe²⁺ oxidises to Fe³⁺ (solution turns yellow)."],
+["Preparations","Why wash Mohr's salt crystals with alcohol?","To remove sticking acid/mother liquor; alcohol evaporates fast and doesn't dissolve the crystals."],
+["Preparations","What is crystallisation point?","The stage where a drop of the concentrated solution forms crystals on cooling (test with a glass rod)."],
+["Preparations","Use of potash alum?","Water purification (coagulation), antiseptic after shaving, mordant in dyeing."],
+// ---------- PROJECT ----------
+["Project","What is the aim of your project?","To determine the percentage (amount) of acetic acid in different samples of vinegar by titration against standard NaOH.",1],
+["Project","What is vinegar? Chemically?","A dilute (about 4–8 %) aqueous solution of acetic acid (ethanoic acid, CH₃COOH).",1],
+["Project","How is vinegar made?","By fermentation: sugars → ethanol (yeast, anaerobic), then ethanol → acetic acid (Acetobacter bacteria, aerobic oxidation).",1],
+["Project","What reaction happens in your titration?","CH₃COOH + NaOH → CH₃COONa + H₂O. Neutralisation, 1 : 1."],
+["Project","Which indicator did you use and why?","Phenolphthalein. Weak acid vs strong base → end point is slightly basic (pH ≈ 8–9), which lies inside phenolphthalein's range (8.2–10).",1],
+["Project","Why not methyl orange?","Its range (3.1–4.4) is acidic; it would change colour before neutralisation is complete."],
+["Project","End point colour in your project?","Colourless → light pink."],
+["Project","Why was vinegar diluted?","It is too concentrated; diluting (usually 10×) brings the NaOH volume to a convenient, accurate burette reading."],
+["Project","Why is phenolphthalein colourless in acid, pink in base?","In basic medium it loses H⁺ and forms a quinonoid anion that is pink; in acid it stays in the colourless benzenoid form."],
+["Project","What did you get? (Typical)","Commercial vinegar ≈ 4–6 % (w/v) acetic acid. Quote your own report's number."],
+["Project","Formula for % acetic acid?","M(vinegar) from M₁V₁ = M₂V₂ × dilution factor → strength = M × 60 g/L → % (w/v) = strength ÷ 10."],
+["Project","Molar mass of acetic acid?","60 g/mol."],
+["Project","Is acetic acid strong or weak? Ka?","Weak acid, partly ionised. Ka ≈ 1.8 × 10⁻⁵ (pKa ≈ 4.76)."],
+["Project","What is glacial acetic acid?","Pure (~100 %) acetic acid. It freezes at 16.6 °C into ice-like crystals."],
+["Project","Uses of vinegar?","Preservative (pickles), flavouring, sauces/ketchup, cleaning agent, removing hard water deposits."],
+["Project","Why is vinegar a good preservative?","Its low pH stops growth of most bacteria and fungi."],
+["Project","Which sample had more acid and why can samples differ?","Depends on source: synthetic vinegar vs fruit/wine/apple cider vinegar; fermentation time and dilution by manufacturer."],
+["Project","Sources of error in your project?","Wrong end point judgement, parallax in reading, NaOH absorbing CO₂, impure/unstandardised NaOH, coloured vinegar masking the pink."],
+["Project","How did you standardise NaOH?","By titrating it against standard oxalic acid using phenolphthalein."],
+["Project","Why acetic acid is called ethanoic acid?","IUPAC name: 2-carbon chain (eth-) + carboxylic acid (-oic acid)."],
+// ---------- OTHER CHAPTERS ----------
+["Other chapters","What is a catalyst?","A substance that changes the rate of a reaction without being used up."],
+["Other chapters","What is rate of reaction? Units for 1st order k?","Change in concentration per unit time. First order k: s⁻¹."],
+["Other chapters","What is a colloid? Example.","A mixture with particle size 1–1000 nm. Milk, starch solution, fog."],
+["Other chapters","What is the Tyndall effect?","Scattering of light by colloidal particles, making the beam path visible."],
+["Other chapters","Lyophilic vs lyophobic sol?","Lyophilic: solvent-loving, stable, reversible (starch, gum). Lyophobic: solvent-hating, unstable, irreversible (As₂S₃, Fe(OH)₃ sol)."],
+["Other chapters","What is the oxidation state of Cr in K₂Cr₂O₇?","+6."],
+["Other chapters","Why do transition metal compounds show colour?","d–d transitions: partially filled d-orbitals absorb visible light."],
+["Other chapters","What is a buffer solution?","Solution that resists change in pH on adding small amounts of acid/base, e.g., CH₃COOH + CH₃COONa."],
+["Other chapters","What is pH?","−log[H⁺]. Below 7 acidic, 7 neutral, above 7 basic at 25 °C."],
+["Other chapters","What is a hygroscopic substance?","One that absorbs moisture from air, e.g., NaOH, CaCl₂."],
+["Other chapters","What is a deliquescent substance?","Absorbs so much moisture it dissolves in it, e.g., NaOH, CaCl₂."],
+["Other chapters","What is an oxidising agent? Reducing agent?","Oxidising agent gains electrons (gets reduced). Reducing agent loses electrons (gets oxidised)."],
+// ---------- LAB ----------
+["Lab basics","Least count of a burette? Of a pipette?","Burette 0.1 mL. A pipette delivers one fixed volume (e.g., 10 or 20 mL).",1],
+["Lab basics","Volumetric (measuring) flask vs measuring cylinder?","Volumetric flask makes up one exact volume (accurate). Measuring cylinder is rough measuring."],
+["Lab basics","What is the meniscus? Why does water curve down (concave)?","Curved surface of a liquid. Water's adhesion to glass is stronger than cohesion, so it's concave."],
+["Lab basics","What is parallax error?","Wrong reading because the eye isn't level with the meniscus."],
+["Lab basics","Why use distilled water and not tap water?","Tap water has dissolved salts/ions that interfere with tests."],
+["Lab basics","Why not pipette by mouth for corrosive liquids?","It can enter the mouth; use a pipette bulb."],
+["Lab basics","Why is a non-luminous flame used for heating?","It's hotter and doesn't leave soot."]
+];
+
+var KEY='chemVivaKnown';
+var known={}; try{known=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){known={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known));}catch(e){}}
+var cats=['All','🔥 Most asked'];Q.forEach(function(x){if(cats.indexOf(x[0])<0)cats.push(x[0]);});
+var cur='All',hideKnown=false,order=Q.map(function(_,i){return i;}),allOpen=false;
+var chips=document.getElementById('chips'),list=document.getElementById('list'),s=document.getElementById('s');
+cats.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip'+(c===cur?' on':'');b.textContent=c;
+  b.onclick=function(){cur=c;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x.textContent===c);});render();};chips.appendChild(b);});
+function esc(t){return t.replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];});}
+function render(){
+  var term=s.value.trim().toLowerCase(),html='',n=0;
+  order.forEach(function(i){var x=Q[i];
+    if(cur==='🔥 Most asked'&&!x[3])return;
+    if(cur!=='All'&&cur!=='🔥 Most asked'&&x[0]!==cur)return;
+    if(hideKnown&&known[i])return;
+    if(term&&(x[1]+' '+x[2]).toLowerCase().indexOf(term)<0)return;
+    n++;
+    html+='<div class="q'+(known[i]?' known':'')+(allOpen?' open':'')+'" data-i="'+i+'"><div class="qh"><span class="n">'+n+'.</span><span class="t">'+esc(x[1])+(x[3]?'<span class="hot">🔥</span>':'')+'<span class="tag">'+x[0]+'</span></span></div>'+
+      '<div class="ans">'+esc(x[2])+'<div class="act"><button class="b k" type="button">'+(known[i]?'↺ Unmark':'✓ I knew this')+'</button></div></div></div>';
+  });
+  list.innerHTML=html||'<p class="mute">Nothing here. Clear the search or show known ones.</p>';
+  var k=Object.keys(known).filter(function(i){return known[i];}).length;
+  document.getElementById('pg').style.width=(k/Q.length*100)+'%';
+  document.getElementById('cnt').textContent=k+' / '+Q.length+' known · showing '+n;
+}
+list.addEventListener('click',function(e){
+  var q=e.target.closest('.q');if(!q)return;var i=+q.dataset.i;
+  if(e.target.closest('button.k')){known[i]=!known[i];save();render();return;}
+  if(e.target.closest('.qh'))q.classList.toggle('open');
+});
+s.oninput=render;
+document.getElementById('shuf').onclick=function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}allOpen=false;render();};
+document.getElementById('hide').onclick=function(){hideKnown=!hideKnown;this.textContent=hideKnown?'Show known':'Hide known';render();};
+document.getElementById('openall').onclick=function(){allOpen=!allOpen;this.textContent=allOpen?'Hide answers':'Show all answers';render();};
+render();
+(function(){var r=document.documentElement,b=document.getElementById('tb');
+  try{var t=localStorage.getItem('chemTheme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+  b.onclick=function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var nx=c==='dark'?'light':'dark';r.setAttribute('data-theme',nx);try{localStorage.setItem('chemTheme',nx);}catch(e){}};})();
+</script>
+</body>
+</html>

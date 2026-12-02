@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem Practical Easy Mode</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1f;--mute:#5f6368;--line:#ddd8cc;--acc:#7b3fe4;--acc-ink:#fff;--soft:#efeaff;--ok:#0a7d62;--okbg:#e3f5ee;--warnbg:#fff1e6;--warn:#b4442a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c20;--ink:#ececf1;--mute:#a2a2ad;--line:#3a3a44;--acc:#a585ff;--acc-ink:#121214;--soft:#2a2440;--ok:#4fd1a7;--okbg:#15302a;--warnbg:#36271a;--warn:#ff9a7a}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1c1c20;--ink:#ececf1;--mute:#a2a2ad;--line:#3a3a44;--acc:#a585ff;--acc-ink:#121214;--soft:#2a2440;--ok:#4fd1a7;--okbg:#15302a;--warnbg:#36271a;--warn:#ff9a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:auto;padding:24px 16px 100px}
+h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:56px 0 6px}
+h2 small{display:block;font-size:.95rem;color:var(--mute);font-weight:400}
+p{margin:10px 0}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--soft);padding:6px 12px;border-radius:99px;font-size:.9rem}
+.big{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:800}
+.step > div > b:first-child{display:block;margin-bottom:2px}
+.why{font-size:.9rem;color:var(--mute);margin-top:4px}
+.sw{display:inline-block;width:1.1em;height:1.1em;border-radius:4px;vertical-align:-.15em;border:1px solid rgba(0,0,0,.2);margin:0 4px}
+.ok{background:var(--okbg);border-color:var(--ok)}
+.warnc{background:var(--warnbg);border-color:var(--warn)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.three div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:.92rem}
+.three .e{font-size:1.8rem;display:block}
+@media (max-width:520px){.three{grid-template-columns:1fr}}
+svg text{font-family:system-ui,sans-serif}
+/* simulator */
+.sim{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:16px;margin:16px 0}
+.sim .crumb{font-size:.8rem;color:var(--mute);margin-bottom:6px}
+.sim .do{font-size:1.15rem;font-weight:700;margin:4px 0 12px}
+.sim .do .tag{display:inline-block;font-size:.75rem;font-weight:600;background:var(--soft);padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:1rem;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt .sw{width:1.6em;height:1.6em;flex:none;margin:0}
+.res{border-radius:14px;padding:14px;background:var(--okbg);border:1px solid var(--ok)}
+.res h3{margin:0 0 6px;font-size:1.3rem}
+.write{margin-top:10px;font-size:.92rem;border-collapse:collapse;width:100%}
+.write td,.write th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.write th{background:var(--soft)}
+.ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:.95rem;cursor:pointer}
+.btn.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+/* calc */
+.calc label{display:block;margin:10px 0 4px;font-weight:600;font-size:.95rem}
+.calc input,.calc select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem}
+.out{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:.92rem;line-height:1.7;margin-top:12px}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flash div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.92rem}
+.flash .sw{width:100%;height:28px;display:block;margin:0 0 6px}
+.themebtn{position:fixed;right:12px;bottom:12px;z-index:9;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 12px;font-size:.85rem}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Chem practical, easy mode 🧪</h1>
+<p class="mute">Zero knowledge needed. Read this top to bottom once, play with the simulators, then do the <a href="viva.html">viva drill</a>. The big detailed notes are in <a href="notes.html">notes.html</a> if you want more later.</p>
+
+<nav><a href="#idea">The idea</a><a href="#tit">Titration</a><a href="#calc">Maths helper</a><a href="#salt">Salt</a><a href="#org">Organic</a><a href="#proj">Project</a><a href="#cols">Colour cheat sheet</a><a href="salt-game.html">🎮 Salt game</a><a href="viva.html">Viva →</a></nav>
+
+<!-- ============ IDEA ============ -->
+<h2 id="idea">Tomorrow is just 3 games<small>everything else is writing it down neatly</small></h2>
+<div class="three">
+  <div><span class="e">💧</span><b>Titration</b><br>Find how strong a purple liquid is<br><span class="mute">8 marks</span></div>
+  <div><span class="e">🧂</span><b>Salt</b><br>Find the 2 parts of a white powder<br><span class="mute">8 marks</span></div>
+  <div><span class="e">🧴</span><b>Organic</b><br>Find what "type" a liquid is<br><span class="mute">6 marks</span></div>
+</div>
+<div class="big">
+In all 3 you do the same thing over and over:<br>
+<b>Add something → look at what happens → that tells you the answer.</b><br><br>
+You write it in 3 columns, like your record file:<br>
+<b>Experiment</b> (what you did) · <b>Observation</b> (what you saw) · <b>Inference</b> (what it means)
+</div>
+
+<!-- ============ TITRATION ============ -->
+<h2 id="tit">💧 Titration<small>"How strong is this purple liquid?"</small></h2>
+<div class="big">
+<b>The story:</b> You get a purple liquid called <b>KMnO₄</b>. Nobody tells you how strong it is.<br>
+You also get a clear liquid whose strength you <b>do</b> know: <b>oxalic acid</b> or <b>Mohr's salt</b>.<br><br>
+You drip the purple into the clear one. Each drop <b>turns colourless</b> because it reacts.
+When the clear one is "used up", the next drop <b>stays pink</b>. Stop!<br><br>
+Read how many mL of purple you used. Put that number in a formula. Done. That's literally it.
+</div>
+
+<svg viewBox="0 0 370 300" width="100%" style="max-width:420px;display:block;margin:10px auto" role="img" aria-label="Burette above a conical flask">
+  <rect x="150" y="10" width="26" height="170" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+  <rect x="152" y="40" width="22" height="138" fill="#7a1fa2"/>
+  <path d="M157 180 L169 180 L165 200 L161 200 Z" fill="currentColor"/>
+  <line x1="163" y1="200" x2="163" y2="214" stroke="currentColor" stroke-width="2"/>
+  <circle cx="163" cy="222" r="3" fill="#7a1fa2"/>
+  <path d="M135 236 L191 236 L191 248 L232 290 L94 290 L135 248 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M110 276 L216 276 L230 290 L96 290 Z" fill="#f9d3e6"/>
+  <text x="190" y="60" font-size="13" fill="currentColor">← Burette</text>
+  <text x="190" y="78" font-size="12" fill="currentColor">  purple KMnO₄</text>
+  <text x="190" y="94" font-size="12" fill="currentColor">  (read the TOP of the liquid)</text>
+  <text x="190" y="190" font-size="13" fill="currentColor">← tap (stopcock)</text>
+  <text x="236" y="262" font-size="13" fill="currentColor">← Conical flask</text>
+  <text x="236" y="278" font-size="12" fill="currentColor">  10 mL oxalic acid</text>
+  <text x="236" y="294" font-size="12" fill="currentColor">  + dil H₂SO₄</text>
+</svg>
+
+<div class="step"><div class="num">1</div><div><b>Fill the burette with KMnO₄</b>Rinse it with a bit of KMnO₄ first. Fill using a funnel, then <b>take the funnel out</b>. Open the tap once to kick out any air bubble. Write the starting number (usually 0).<div class="why">Read the <b>top</b> of the purple liquid. It's too dark to see the bottom curve.</div></div></div>
+<div class="step"><div class="num">2</div><div><b>Pipette 10 mL of oxalic acid / Mohr's salt into the flask</b>Suck it up past the line, put your <b>index finger</b> on top (not thumb), let it drop to the line, drain into the flask. Don't blow out the last drop.</div></div>
+<div class="step"><div class="num">3</div><div><b>Add one test tube of dilute H₂SO₄ to the flask</b><div class="why">Why? KMnO₄ only works properly in acid. Not HCl, not HNO₃, only H₂SO₄.</div></div></div>
+<div class="step"><div class="num">4</div><div><b>Oxalic acid? Heat the flask till warm (60–70 °C).<br>Mohr's salt? Do NOT heat.</b><div class="why">Oxalic acid reacts too slowly when cold. Mohr's salt gets spoiled by air if you heat it.</div></div></div>
+<div class="step"><div class="num">5</div><div><b>Drip KMnO₄ in while swirling</b>Each drop <span class="sw" style="background:#7a1fa2"></span>turns <span class="sw" style="background:#fff"></span>colourless. Near the end it disappears slowly, so go <b>one drop at a time</b>.</div></div>
+<div class="step ok"><div class="num">6</div><div><b>STOP when it stays light pink</b> <span class="sw" style="background:#f9c8df"></span>That's the <b>end point</b>. Write the final burette number. Used = final − start.</div></div>
+<div class="step"><div class="num">7</div><div><b>Do it again until you get the same number 3 times</b>Those are your "concordant readings". Use that number in the maths.</div></div>
+
+<div class="big warnc"><b>The 5 things examiners always ask about titration:</b><br>
+① Indicator? <b>None. KMnO₄ is a self-indicator.</b><br>
+② End point? <b>Colourless to light pink.</b><br>
+③ Why H₂SO₄? <b>KMnO₄ needs acid. HCl reacts with it, HNO₃ is itself an oxidiser.</b><br>
+④ Why heat oxalic acid? <b>Reaction is slow when cold.</b><br>
+⑤ Which meniscus? <b>Upper, because KMnO₄ is dark.</b></div>
+
+<h2 id="calc">🧮 Maths helper<small>type your burette reading, it writes the calculation for you</small></h2>
+<div class="big calc">
+  <label for="cw">What was in the flask?</label>
+  <select id="cw"><option value="ox">Oxalic acid</option><option value="mo">Mohr's salt</option></select>
+  <label for="cm">Its molarity is M / … (the number under the line)</label>
+  <input id="cm" type="number" value="50" min="1" step="1" inputmode="numeric">
+  <label for="cv2">How much you pipetted into the flask (mL)</label>
+  <input id="cv2" type="number" value="10" step="0.1" inputmode="decimal">
+  <label for="cv1">Your concordant burette reading (mL of KMnO₄ used)</label>
+  <input id="cv1" type="number" value="8.0" step="0.1" inputmode="decimal">
+  <div class="out" id="cout"></div>
+  <p class="mute" style="font-size:.85rem">Remember just 3 numbers: KMnO₄ <b>5</b> · oxalic acid <b>2</b> · Mohr's salt <b>1</b> (these are "n-factors"). Molar mass of KMnO₄ = <b>158</b>.</p>
+</div>
+
+<!-- ============ SALT ============ -->
+<h2 id="salt">🧂 Salt analysis<small>"What is this white powder made of?"</small></h2>
+<div class="big">
+Every salt is <b>2 pieces stuck together</b>: a <b>minus piece</b> (anion, like Cl⁻) and a <b>plus piece</b> (cation, like NH₄⁺).<br>
+Example: <b>NH₄Cl</b> = NH₄⁺ + Cl⁻.<br><br>
+You find the minus piece first, then the plus piece. Each step is "add this, did anything happen?". If no, go to the next step. If yes, confirm it with one more test and you're done.
+</div>
+<div class="big"><b>Before anything: look and smell (preliminary test)</b><br>
+Smells like <b>ammonia</b> (pee/hair dye smell)? → probably <b>NH₄⁺</b><br>
+Smells like <b>vinegar</b>? → probably <b>acetate</b><br>
+Powder is <b>white</b>? → write "Cu²⁺, Fe²⁺, Fe³⁺, Mn²⁺, Ni²⁺, Co²⁺ absent" (those are coloured)</div>
+
+<div class="big ok">🎮 Want to practise like a game? <a href="salt-game.html"><b>Open Salt Lab</b></a>: random mystery salt, you add reagents, find what it is.</div>
+<p><b>Simulator 1: find the minus piece (anion)</b>. Tap what you'd see:</p>
+<div class="sim" id="simA"></div>
+<p><b>Simulator 2: find the plus piece (cation)</b>:</p>
+<div class="sim" id="simC"></div>
+<div class="big warnc"><b>Final line to write:</b> "The given salt contains ___ as acidic radical and ___ as basic radical."<br>
+<span class="mute">Acidic radical = minus piece. Basic radical = plus piece.</span></div>
+
+<!-- ============ ORGANIC ============ -->
+<h2 id="org">🧴 Organic: functional group<small>"What type of compound is this liquid?"</small></h2>
+<div class="big">
+Organic compounds are grouped by one special part called the <b>functional group</b>. You get one unknown liquid and figure out which family it belongs to:
+<b>alcohol, phenol, aldehyde, ketone, carboxylic acid, amine</b>. Same game: test, look, next.
+</div>
+<div class="sim" id="simO"></div>
+
+<!-- ============ PROJECT ============ -->
+<h2 id="proj">🍶 Your project in 1 minute</h2>
+<div class="big">
+<b>Question:</b> how much acetic acid is in vinegar?<br>
+<b>How:</b> same titration idea, but acid vs base. Vinegar is the acid, <b>NaOH</b> (in the burette) is the base.<br>
+<b>Indicator:</b> <b>phenolphthalein</b>. It turns from colourless <span class="sw" style="background:#fff"></span> to light pink <span class="sw" style="background:#f9c8df"></span> at the end.<br>
+<b>Why that indicator?</b> Weak acid + strong base ends a bit basic, and phenolphthalein changes in basic range (8.2–10).<br>
+<b>Why dilute vinegar first?</b> It's too strong, you'd need a huge amount of NaOH.<br>
+<b>Answer:</b> vinegar has about <b>4–8 % acetic acid</b> (say your own report's number).<br>
+<b>Reaction:</b> CH₃COOH + NaOH → CH₃COONa + H₂O<br>
+<b>Vinegar is made by:</b> fermentation. Sugar → alcohol (yeast) → acetic acid (bacteria).
+</div>
+
+<!-- ============ COLOURS ============ -->
+<h2 id="cols">🎨 Colour cheat sheet<small>most answers are just "what colour did it go"</small></h2>
+<div class="flash">
+  <div><span class="sw" style="background:#f9c8df"></span><b>Light pink</b><br>Titration end point</div>
+  <div><span class="sw" style="background:#7a3e1d"></span><b>Brown ppt</b><br>Nessler's → NH₄⁺</div>
+  <div><span class="sw" style="background:#f5f5f5"></span><b>White ppt (dissolves in NH₄OH)</b><br>AgNO₃ → Cl⁻</div>
+  <div><span class="sw" style="background:#f3e9a8"></span><b>Pale yellow ppt</b><br>AgNO₃ → Br⁻</div>
+  <div><span class="sw" style="background:#f2d43a"></span><b>Yellow ppt</b><br>KI / K₂CrO₄ → Pb²⁺, Ba²⁺</div>
+  <div><span class="sw" style="background:#ffe600"></span><b>Canary yellow ppt</b><br>Ammonium molybdate → PO₄³⁻</div>
+  <div><span class="sw" style="background:linear-gradient(#f3e4d0 50%,#6b3a1f 50%)"></span><b>Brown ring</b><br>→ NO₃⁻</div>
+  <div><span class="sw" style="background:#3b78d8"></span><b>Blue lake</b><br>→ Al³⁺</div>
+  <div><span class="sw" style="background:#7cd36b"></span><b>Apple-green flame</b><br>→ Ba²⁺</div>
+  <div><span class="sw" style="background:#d81b3c"></span><b>Crimson flame</b><br>→ Sr²⁺</div>
+  <div><span class="sw" style="background:#c1440e"></span><b>Brick-red flame</b><br>→ Ca²⁺</div>
+  <div><span class="sw" style="background:#f4f4f4"></span><b>Dull white ppt</b><br>Group IV → Zn²⁺</div>
+  <div><span class="sw" style="background:#7b3fa0"></span><b>Violet</b><br>FeCl₃ → phenol</div>
+  <div><span class="sw" style="background:#f39c12"></span><b>Orange-yellow ppt</b><br>2,4-DNP → aldehyde/ketone</div>
+  <div><span class="sw" style="background:linear-gradient(135deg,#eee,#9aa,#fff,#889)"></span><b>Silver mirror</b><br>Tollens' → aldehyde</div>
+  <div><span class="sw" style="background:#b22222"></span><b>Red ppt</b><br>Fehling's → aldehyde</div>
+  <div><span class="sw" style="background:#d9432f"></span><b>Red</b><br>CAN → alcohol</div>
+  <div><span class="sw" style="background:#e8562a"></span><b>Orange-red dye</b><br>Azo test → amine</div>
+  <div><span class="sw" style="background:#6a2c91"></span><b>Purple ring</b><br>Molisch → carbohydrate</div>
+  <div><span class="sw" style="background:#efe7c9"></span><b>Lime water milky</b><br>→ CO₂ gas</div>
+</div>
+
+<p style="margin-top:40px">Done here? → <a href="viva.html"><b>Go do the viva drill</b></a> (start with the 🔥 filter).</p>
+</div>
+<button class="themebtn" id="tb" type="button">◐ theme</button>
+
+<script>
+/* ---------- maths helper ---------- */
+(function(){
+  var w=document.getElementById('cw'),m=document.getElementById('cm'),v2=document.getElementById('cv2'),v1=document.getElementById('cv1'),o=document.getElementById('cout');
+  w.onchange=function(){m.value=w.value==='ox'?50:20;go();};
+  function r(x,d){return Math.round(x*Math.pow(10,d))/Math.pow(10,d);}
+  function go(){
+    var ox=w.value==='ox',n2=ox?2:1,name=ox?'oxalic acid':"Mohr's salt",den=+m.value||1,V2=+v2.value||0,V1=+v1.value||0;
+    if(!V1){o.textContent='Type your burette reading above.';return;}
+    var M1=(n2*(1/den)*V2)/(5*V1),S=M1*158;
+    o.textContent=
+      "Formula:  n₁M₁V₁ = n₂M₂V₂\n"+
+      "KMnO₄:    n₁ = 5,  M₁ = ?,  V₁ = "+V1+" mL\n"+
+      name+":  n₂ = "+n2+",  M₂ = 1/"+den+",  V₂ = "+V2+" mL\n\n"+
+      "5 × M₁ × "+V1+" = "+n2+" × (1/"+den+") × "+V2+"\n"+
+      "M₁ = "+r(n2*V2/den,4)+" / "+r(5*V1,3)+"\n"+
+      "M₁ = "+r(M1,4)+" M   ← molarity of KMnO₄\n\n"+
+      "Strength = Molarity × Molar mass\n"+
+      "         = "+r(M1,4)+" × 158\n"+
+      "         = "+r(S,3)+" g/L   ← strength of KMnO₄\n\n"+
+      "Result: Molarity of KMnO₄ = "+r(M1,4)+" M, strength = "+r(S,3)+" g/L";
+  }
+  [m,v2,v1].forEach(function(e){e.oninput=go;});go();
+})();
+
+/* ---------- simulators ---------- */
+function W(rows){var h='<table class="write"><tr><th>Experiment</th><th>Observation</th><th>Inference</th></tr>';rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';});return h+'</table>';}
+var A={
+ start:{tag:'Step 1 · dilute acid',do:'Put a pinch of salt in a test tube. Add a little <b>dilute H₂SO₄</b>. What happens?',opts:[
+  ['Fizzing! Gas with no smell, turns lime water milky','#efe7c9','co3'],
+  ['Smells like rotten eggs','#cfc27a','s'],
+  ['Choking smell, like a burnt matchstick','#e5e5e5','so3'],
+  ['Light brown gas','#c98b5a','no2'],
+  ['Nothing happens','#ffffff','b']]},
+ b:{tag:'Step 2 · strong acid',do:'Fresh pinch of salt + <b>conc. H₂SO₄</b>, warm it gently. What do you see?',opts:[
+  ['Colourless gas, sharp smell. White smoke when a rod with NH₄OH is held near','#f5f5f5','cl'],
+  ['Brown/reddish-brown gas','#a0522d','bq'],
+  ['Violet gas','#8e44ad','i'],
+  ['Vinegar smell','#fff7d6','ac'],
+  ['Fizzing, colourless gas, lime water milky','#efe7c9','ox'],
+  ['Nothing happens','#ffffff','c']]},
+ bq:{tag:'Step 2b · which brown?',do:'Add a few <b>copper turnings</b> (or a paper ball) and heat again. Does the brown gas get <b>much thicker and darker</b>?',opts:[
+  ['Yes, thick dark brown fumes','#6b2f12','no3'],
+  ['No, it stays reddish-brown (starch paper turns yellow)','#c0602a','br']]},
+ c:{tag:'Step 3 · independent tests',do:'Dissolve salt in water. Add <b>BaCl₂</b> solution. White ppt?',opts:[
+  ['Yes, white ppt that does NOT dissolve in conc HCl','#f5f5f5','so4'],
+  ['No ppt','#ffffff','cp']]},
+ cp:{tag:'Step 3b',do:'Salt + <b>conc HNO₃</b>, boil, then add <b>ammonium molybdate</b>.',opts:[
+  ['Canary yellow ppt','#ffe600','po4']]},
+ co3:{res:'Carbonate, CO₃²⁻',conf:'Confirm: salt solution + <b>MgSO₄</b> → white ppt.',w:[['Salt + dil H₂SO₄','Brisk effervescence, colourless odourless gas, turns lime water milky','CO₃²⁻ may be present'],['Salt soln + MgSO₄','White ppt','CO₃²⁻ confirmed']],eg:'Your record: MgCO₃'},
+ s:{res:'Sulphide, S²⁻',conf:'Confirm: gas turns <b>lead acetate paper black</b>; salt soln + sodium nitroprusside → purple.',w:[['Salt + dil H₂SO₄','Rotten egg smell, lead acetate paper black','S²⁻ may be present'],['Salt soln + sodium nitroprusside','Purple/violet colour','S²⁻ confirmed']]},
+ so3:{res:'Sulphite, SO₃²⁻',conf:'Confirm: gas turns <b>acidified K₂Cr₂O₇ paper green</b>; BaCl₂ → white ppt that dissolves in dil HCl.',w:[['Salt + dil H₂SO₄','Suffocating smell, K₂Cr₂O₇ paper turns green','SO₃²⁻ may be present'],['Salt soln + BaCl₂','White ppt soluble in dil HCl','SO₃²⁻ confirmed']]},
+ no2:{res:'Nitrite, NO₂⁻',conf:'Confirm: salt soln + KI + starch + acetic acid → <b>blue</b>.',w:[['Salt + dil H₂SO₄','Light brown fumes, KI-starch paper blue','NO₂⁻ may be present'],['Salt soln + KI + starch + CH₃COOH','Blue colour','NO₂⁻ confirmed']]},
+ cl:{res:'Chloride, Cl⁻',conf:'Confirm: ① salt soln + dil HNO₃ + <b>AgNO₃</b> → white ppt that <b>dissolves in NH₄OH</b>. ② Chromyl chloride test → yellow ppt at the end.',w:[['Salt + conc H₂SO₄','Colourless pungent gas, white fumes with NH₄OH rod','Cl⁻ may be present'],['Salt soln + dil HNO₃ + AgNO₃','White ppt soluble in NH₄OH','Cl⁻ confirmed'],['Salt + K₂Cr₂O₇ + conc H₂SO₄, heat; vapours into NaOH; + CH₃COOH + lead acetate','Orange-red vapours → yellow soln → yellow ppt','Cl⁻ confirmed']],eg:'Your record: ZnCl₂, SrCl₂'},
+ br:{res:'Bromide, Br⁻',conf:'Confirm: ① <b>AgNO₃</b> → pale yellow ppt, partly dissolves in NH₄OH. ② Chlorine water + CS₂ → <b>orange</b> layer.',w:[['Salt + conc H₂SO₄','Reddish-brown vapours, starch paper yellow','Br⁻ may be present'],['Salt soln + dil HNO₃ + AgNO₃','Pale yellow ppt partly soluble in NH₄OH','Br⁻ confirmed'],['Salt soln + dil HCl + CS₂ + chlorine water, shake','CS₂ layer turns orange','Br⁻ confirmed']],eg:'Your record: NH₄Br'},
+ i:{res:'Iodide, I⁻',conf:'Confirm: <b>AgNO₃</b> → yellow ppt, does NOT dissolve in NH₄OH. Chlorine water + CS₂ → <b>violet</b> layer.',w:[['Salt + conc H₂SO₄','Violet vapours','I⁻ may be present'],['Salt soln + AgNO₃','Yellow ppt insoluble in NH₄OH','I⁻ confirmed']]},
+ no3:{res:'Nitrate, NO₃⁻',conf:'Confirm: <b>Brown ring test</b>. Salt soln + fresh FeSO₄, then pour conc H₂SO₄ slowly down the side → brown ring where the layers meet.',w:[['Salt + conc H₂SO₄ + copper turnings, heat','Dark brown fumes of NO₂','NO₃⁻ may be present'],['Salt soln + fresh FeSO₄ + conc H₂SO₄ along side','Brown ring at junction','NO₃⁻ confirmed']],eg:'Your record: Ba(NO₃)₂'},
+ ac:{res:'Acetate, CH₃COO⁻',conf:'Confirm: ① rub salt with oxalic acid + a drop of water → vinegar smell. ② Neutral FeCl₃ → red colour; boil → reddish-brown ppt.',w:[['Salt + conc H₂SO₄','Vinegar-like smell','CH₃COO⁻ may be present'],['Salt + oxalic acid paste, rub','Vinegar smell','CH₃COO⁻ confirmed'],['Salt soln + neutral FeCl₃, then boil','Red colour, then reddish-brown ppt','CH₃COO⁻ confirmed']],eg:'Your record: (CH₃COO)₂Pb'},
+ ox:{res:'Oxalate, C₂O₄²⁻',conf:'Confirm: salt soln + <b>CaCl₂</b> → white ppt. That ppt + dil H₂SO₄ + warm → it <b>removes the pink of KMnO₄</b>.',w:[['Salt + conc H₂SO₄','Brisk effervescence, colourless gas, lime water milky','C₂O₄²⁻ may be present'],['Salt soln + CaCl₂','White ppt','C₂O₄²⁻ confirmed'],['Ppt + dil H₂SO₄ + KMnO₄, warm','Pink colour discharged','C₂O₄²⁻ confirmed']],eg:'Your record: (NH₄)₂C₂O₄'},
+ so4:{res:'Sulphate, SO₄²⁻',conf:'Confirm: salt soln + <b>lead acetate</b> → white ppt that dissolves in hot ammonium acetate.',w:[['Salt soln + BaCl₂','White ppt insoluble in conc HCl','SO₄²⁻ may be present'],['Salt soln + lead acetate','White ppt soluble in hot ammonium acetate','SO₄²⁻ confirmed']],eg:'Your record: Al₂(SO₄)₃'},
+ po4:{res:'Phosphate, PO₄³⁻',conf:'That canary yellow ppt IS the confirmation.',w:[['Salt + conc HNO₃, boil, + ammonium molybdate','Canary yellow ppt','PO₄³⁻ confirmed']],eg:'Your record: (NH₄)₃PO₄, Ca₃(PO₄)₂'}
+};
+var C={
+ start:{tag:'Group 0',do:'Heat a pinch of salt with <b>conc NaOH</b>. Smell carefully (waft it).',opts:[['Ammonia smell','#e8f4ff','nh4'],['No smell','#ffffff','g1']]},
+ g1:{tag:'Group I',do:'Make the <b>original solution</b> (salt + water). Take some, add <b>dil HCl</b>.',opts:[['White ppt','#f5f5f5','pb'],['Nothing','#ffffff','g2']]},
+ g2:{tag:'Group II',do:'Into that same tube, pass <b>H₂S gas</b>.',opts:[['Black ppt','#222222','cu'],['Yellow ppt','#f2d43a','as'],['Nothing','#ffffff','g3']]},
+ g3:{tag:'Group III',do:'Fresh original solution + 2–3 drops <b>conc HNO₃</b>, boil. Add solid <b>NH₄Cl</b>, then <b>NH₄OH</b> till it smells of ammonia.',opts:[['White jelly-like (gelatinous) ppt','#f0f0f0','al'],['Reddish-brown ppt','#8b3a1a','fe'],['Nothing','#ffffff','g4']]},
+ g4:{tag:'Group IV',do:'Pass <b>H₂S gas</b> into that same tube.',opts:[['Dull white ppt','#e9e9e9','zn'],['Black ppt','#222222','ni'],['Buff / flesh coloured ppt','#e8c2a0','mn'],['Nothing','#ffffff','g5']]},
+ g5:{tag:'Group V',do:'Fresh original solution + <b>NH₄Cl + NH₄OH + (NH₄)₂CO₃</b>.',opts:[['White ppt','#f5f5f5','g5b'],['Nothing','#ffffff','g6']]},
+ g5b:{tag:'Group V · which one?',do:'Do a <b>flame test</b>: paste of salt + conc HCl on a wire, into the flame. Colour?',opts:[['Apple / grassy green','#7cd36b','ba'],['Crimson red','#d81b3c','sr'],['Brick red','#c1440e','ca']]},
+ g6:{tag:'Group VI',do:'Fresh original solution + <b>NH₄Cl + NH₄OH + (NH₄)₃PO₄</b> (or Na₂HPO₄). Scratch the tube walls with a rod.',opts:[['White ppt','#f5f5f5','mg']]},
+ nh4:{res:'Ammonium, NH₄⁺ (group 0)',conf:'Confirm: ① glass rod dipped in conc HCl near the mouth → <b>white fumes</b>. ② Pass the gas into <b>Nessler\'s reagent</b> → <b>brown ppt</b>.',w:[['Salt + conc NaOH, heat','Smell of ammonia','NH₄⁺ may be present'],['Rod dipped in conc HCl held at mouth','White fumes','NH₄⁺ confirmed'],['Gas passed into Nessler\'s reagent','Brown ppt','NH₄⁺ confirmed']],eg:'Your record: NH₄Br, (NH₄)₃PO₄, (NH₄)₂C₂O₄'},
+ pb:{res:'Lead, Pb²⁺ (group I)',conf:'Confirm: dissolve the ppt in hot water. Add <b>KI</b> → yellow ppt. Add <b>K₂CrO₄</b> → yellow ppt.',w:[['O.S. + dil HCl','White ppt','Pb²⁺ may be present (group I)'],['Ppt in hot water + KI','Yellow ppt','Pb²⁺ confirmed'],['Ppt in hot water + K₂CrO₄','Yellow ppt','Pb²⁺ confirmed']],eg:'Your record: (CH₃COO)₂Pb'},
+ cu:{res:'Copper, Cu²⁺ (group II)',conf:'Confirm: NH₄OH → <b>deep blue</b> solution; K₄[Fe(CN)₆] → chocolate brown ppt. (Salt would be blue/green to begin with.)',w:[['O.S. + dil HCl + H₂S','Black ppt','Group II (Cu²⁺)'],['Soln + NH₄OH','Deep blue','Cu²⁺ confirmed']]},
+ as:{res:'Arsenic, As³⁺ (group II)',conf:'Yellow sulphide ppt in group II. Rare in school exams.',w:[['O.S. + dil HCl + H₂S','Yellow ppt','As³⁺ present']]},
+ al:{res:'Aluminium, Al³⁺ (group III)',conf:'Confirm: <b>Lake test</b>. Dissolve the white ppt in dil HCl, add 2 drops <b>blue litmus</b>, then NH₄OH drop by drop → a <b>blue blob floats</b> in a colourless liquid.',w:[['O.S. + conc HNO₃, boil, + NH₄Cl + NH₄OH','Gelatinous white ppt','Al³⁺ may be present'],['Ppt + dil HCl + blue litmus + NH₄OH dropwise','Blue lake floating in colourless soln','Al³⁺ confirmed']],eg:'Your record: Al₂(SO₄)₃'},
+ fe:{res:'Iron, Fe³⁺ (group III)',conf:'Confirm: K₄[Fe(CN)₆] → <b>Prussian blue</b>; KCNS → <b>blood red</b>. (Salt would be yellow/brown.)',w:[['O.S. + conc HNO₃ + NH₄Cl + NH₄OH','Reddish-brown ppt','Fe³⁺ may be present'],['Soln + K₄[Fe(CN)₆]','Prussian blue','Fe³⁺ confirmed']]},
+ zn:{res:'Zinc, Zn²⁺ (group IV)',conf:'Confirm: dissolve ppt in dil HCl, boil off H₂S. Part 1: + NaOH → white ppt that <b>dissolves in excess</b> NaOH. Part 2: + K₄[Fe(CN)₆] → <b>bluish-white</b> ppt.',w:[['Group III soln + H₂S','Dull white ppt','Zn²⁺ may be present'],['Ppt in dil HCl + NaOH','White ppt soluble in excess NaOH','Zn²⁺ present'],['Ppt in dil HCl + K₄[Fe(CN)₆]','Bluish-white ppt','Zn²⁺ confirmed']],eg:'Your record: ZnCl₂'},
+ ni:{res:'Nickel / Cobalt (group IV)',conf:'Ni²⁺: DMG → red-rose ppt. Co²⁺: blue bead / KNO₂ yellow ppt. (Salt would be green / pink.)',w:[['Group III soln + H₂S','Black ppt','Ni²⁺ / Co²⁺']]},
+ mn:{res:'Manganese, Mn²⁺ (group IV)',conf:'Confirm: NaOH → white ppt that turns brown in air. (Salt would be very light pink.)',w:[['Group III soln + H₂S','Buff ppt','Mn²⁺ present']]},
+ ba:{res:'Barium, Ba²⁺ (group V)',conf:'Confirm: dissolve ppt in hot acetic acid, add <b>K₂CrO₄</b> → <b>yellow ppt</b>. Flame apple-green.',w:[['O.S. + NH₄Cl + NH₄OH + (NH₄)₂CO₃','White ppt','Group V'],['Ppt in CH₃COOH + K₂CrO₄','Yellow ppt','Ba²⁺ confirmed'],['Flame test','Apple-green flame','Ba²⁺ confirmed']],eg:'Your record: Ba(NO₃)₂'},
+ sr:{res:'Strontium, Sr²⁺ (group V)',conf:'Confirm: ppt in acetic acid + <b>(NH₄)₂SO₄</b> → white ppt. Flame crimson red.',w:[['O.S. + NH₄Cl + NH₄OH + (NH₄)₂CO₃','White ppt','Group V'],['Ppt in CH₃COOH + (NH₄)₂SO₄','White ppt','Sr²⁺ present'],['Flame test','Crimson red flame','Sr²⁺ confirmed']],eg:'Your record: SrCl₂'},
+ ca:{res:'Calcium, Ca²⁺ (group V)',conf:'Confirm: ppt in acetic acid + NH₄OH + <b>ammonium oxalate</b> → white ppt. Flame brick red.',w:[['O.S. + NH₄Cl + NH₄OH + (NH₄)₂CO₃','White ppt','Group V'],['Ppt in CH₃COOH + ammonium oxalate','White ppt','Ca²⁺ present'],['Flame test','Brick-red flame','Ca²⁺ confirmed']],eg:'Your record: Ca₃(PO₄)₂'},
+ mg:{res:'Magnesium, Mg²⁺ (group VI)',conf:'Confirm: <b>charcoal cavity</b> test, then add cobalt nitrate and heat → <b>pink mass</b>.',w:[['O.S. + NH₄Cl + NH₄OH + (NH₄)₃PO₄','White crystalline ppt','Mg²⁺ may be present'],['Charcoal cavity + cobalt nitrate','Pink mass','Mg²⁺ confirmed']],eg:'Your record: MgCO₃'}
+};
+var O={
+ start:{tag:'Test 1 · litmus',do:'Put a drop of the compound on <b>blue litmus</b> paper.',opts:[['Turns red (it\'s acidic)','#e24a4a','o2'],['Stays blue','#4a7fe2','o3']]},
+ o2:{tag:'Test 2 · NaHCO₃',do:'Add a pinch of <b>NaHCO₃</b> (baking soda).',opts:[['Fizzing! (CO₂ bubbles)','#efe7c9','cooh'],['No fizz','#ffffff','o2b']]},
+ o2b:{tag:'Test 3 · FeCl₃',do:'Add 2–3 drops of <b>neutral FeCl₃</b>.',opts:[['Violet colour','#7b3fa0','phenol']]},
+ o3:{tag:'Test 2 · red litmus',do:'Try <b>red litmus</b>. Also see if it dissolves in dil HCl.',opts:[['Red turns blue, dissolves in HCl','#4a7fe2','amine'],['No change','#e24a4a','o4']]},
+ o4:{tag:'Test 3 · 2,4-DNP',do:'Shake a few drops with <b>2,4-DNP</b> reagent.',opts:[['Orange-yellow ppt','#f39c12','o5'],['Nothing','#ffffff','o6']]},
+ o5:{tag:'Test 4 · Tollens\'',do:'Warm with fresh <b>Tollens\' reagent</b> in a water bath.',opts:[['Silver mirror on the tube','#c0c6cc','ald'],['Nothing','#ffffff','ket']]},
+ o6:{tag:'Test 4 · CAN',do:'Add a few drops of <b>ceric ammonium nitrate (CAN)</b>, shake.',opts:[['Red / orange-red colour','#d9432f','alc'],['Nothing','#ffffff','o7']]},
+ o7:{tag:'Test 5 · Br₂ water',do:'Add <b>bromine water</b> drop by drop.',opts:[['Brown colour disappears','#ffffff','unsat']]},
+ cooh:{res:'Carboxylic acid, –COOH',conf:'Confirm: <b>ester test</b>. Compound + ethanol + 2 drops conc H₂SO₄, warm, pour into water → <b>fruity smell</b>.',w:[['Blue litmus','Turns red','Acidic'],['Compound + NaHCO₃','Brisk effervescence','–COOH may be present'],['Compound + C₂H₅OH + conc H₂SO₄, warm','Fruity smell','–COOH confirmed']]},
+ phenol:{res:'Phenol',conf:'Confirm: <b>Liebermann\'s test</b> (NaNO₂ + conc H₂SO₄ → red, + water, + NaOH → deep blue/green) or <b>bromine water</b> → white ppt.',w:[['Blue litmus','Turns red','Acidic'],['Compound + NaHCO₃','No effervescence','Not –COOH'],['Compound + neutral FeCl₃','Violet colour','Phenol present'],['Liebermann\'s test','Deep blue/green with NaOH','Phenol confirmed']]},
+ amine:{res:'Amine, –NH₂',conf:'Confirm: <b>azo-dye test</b> in ice. A: compound in dil HCl. B: NaNO₂ solution. C: β-naphthol in NaOH. Mix B into A, then into C → <b>orange-red</b> dye.',w:[['Red litmus','Turns blue','Basic'],['Compound + dil HCl','Dissolves','Amine may be present'],['Azo-dye test (0–5 °C)','Orange-red ppt','Aromatic 1° amine confirmed']]},
+ ald:{res:'Aldehyde, –CHO',conf:'Also: <b>Fehling\'s</b> (A + B + compound, warm) → <b>red ppt</b> for aliphatic aldehydes.',w:[['Compound + 2,4-DNP','Orange-yellow ppt','C=O group present'],['Compound + Tollens\', warm','Silver mirror','Aldehyde present'],['Compound + Fehling\'s A + B, warm','Red ppt','Aliphatic aldehyde confirmed']]},
+ ket:{res:'Ketone, C=O',conf:'Confirm: <b>sodium nitroprusside</b> + compound + NaOH → <b>red</b> colour.',w:[['Compound + 2,4-DNP','Orange-yellow ppt','C=O group present'],['Tollens\' / Fehling\'s','No change','Not an aldehyde'],['Sodium nitroprusside + NaOH','Red colour','Ketone confirmed']]},
+ alc:{res:'Alcohol, –OH',conf:'Confirm: <b>ester test</b>. Compound + acetic acid + 2 drops conc H₂SO₄, warm → <b>fruity smell</b>.',w:[['Litmus','No change','Neutral'],['Compound + CAN','Red colour','Alcohol may be present'],['Compound + CH₃COOH + conc H₂SO₄, warm','Fruity smell','Alcohol confirmed']]},
+ unsat:{res:'Unsaturation (C=C)',conf:'Also: Baeyer\'s reagent (pink KMnO₄) loses its colour.',w:[['Compound + bromine water','Brown colour disappears','Unsaturation present']]}
+};
+function sim(el,T,title){
+  var path=[];
+  function show(id){
+    var n=T[id],h='<div class="crumb">'+title+(path.length?' · step '+(path.length+1):'')+'</div>';
+    if(n.res){
+      h+='<div class="res"><h3>✅ '+n.res+'</h3><div>'+n.conf+'</div>'+(n.eg?'<div class="mute" style="margin-top:6px">'+n.eg+'</div>':'')+
+        '<div style="margin-top:10px;font-weight:700">What to write:</div>'+W(n.w)+'</div>';
+    }else{
+      h+='<div class="do"><span class="tag">'+n.tag+'</span><br>🧪 '+n.do+'</div>';
+      n.opts.forEach(function(o,i){h+='<button type="button" class="opt" data-i="'+i+'"><span class="sw" style="background:'+o[1]+'"></span><span>'+o[0]+'</span></button>';});
+    }
+    h+='<div class="ctl">'+(path.length?'<button type="button" class="btn" data-a="back">← Back</button>':'')+(id!=='start'?'<button type="button" class="btn p" data-a="reset">↺ Start again</button>':'')+'</div>';
+    el.innerHTML=h;
+    el.onclick=function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.a==='reset'){path=[];show('start');return;}
+      if(b.dataset.a==='back'){show(path.pop());return;}
+      if(b.dataset.i!=null){path.push(id);show(n.opts[+b.dataset.i][2]);}
+    };
+  }
+  show('start');
+}
+sim(document.getElementById('simA'),A,'Anion finder');
+sim(document.getElementById('simC'),C,'Cation finder');
+sim(document.getElementById('simO'),O,'Functional group finder');
+(function(){var r=document.documentElement,b=document.getElementById('tb');
+  try{var t=localStorage.getItem('chemTheme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+  b.onclick=function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var nx=c==='dark'?'light':'dark';r.setAttribute('data-theme',nx);try{localStorage.setItem('chemTheme',nx);}catch(e){}};})();
+</script>
+</body>
+</html>

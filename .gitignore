@@ -1,0 +1,6 @@
+# keep personal notes/photos private
+*.pdf
+*.jpeg
+*.jpg
+*.png
+insight.txt
