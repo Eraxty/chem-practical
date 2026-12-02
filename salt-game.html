@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Salt Lab Game</title>
+<title>Chem Lab Game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -97,6 +97,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui
 .conf{position:fixed;top:-20px;width:10px;height:14px;z-index:30;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 a{color:var(--o1)}
+.qtitle{font-family:"Lilita One",system-ui,sans-serif;font-size:22px;margin:14px 0 10px;line-height:1.2}
+.choices.one{grid-template-columns:1fr}
+.fb{margin-top:10px;border-radius:14px;padding:10px 12px;font-size:15px;text-align:left}
+.fb.ok{background:#15302a;color:#7ff0c4}
+.fb.bad{background:#3a1f1a;color:#ffad96}
+.readout{display:flex;justify-content:space-between;gap:8px;font-family:"Lilita One";font-size:17px;background:rgba(0,0,0,.25);border-radius:14px;padding:8px 12px;margin-top:6px}
+.readout b{color:var(--o1);font-weight:400}
+.tctl{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:12px}
+.tctl .cb{font-size:18px;padding:12px 6px;touch-action:none}
+.ttab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.ttab th,.ttab td{border:1px solid #3b42a0;padding:6px;text-align:center}
+.ttab th{background:rgba(255,255,255,.08);font-weight:800}
+.ttab td.x{color:#ff8a8a}
+.calc{background:rgba(255,255,255,.07);border-radius:16px;padding:12px;margin-top:12px}
+.calc .eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:rgba(0,0,0,.3);border-radius:10px;padding:10px;white-space:pre-wrap;margin:8px 0;line-height:1.6}
+.calc input{width:100%;font-size:20px;padding:10px;border-radius:12px;border:3px solid #3b42a0;background:#0e0e26;color:#fff;font-family:Nunito;font-weight:800;margin:6px 0}
+#fliq{transition:fill .25s}
+.modes{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px}
+.modes .cb{font-size:28px;padding:12px 10px}
+.modes .cb small{display:block;font-family:Nunito,sans-serif;font-size:13px;text-shadow:none;opacity:.95}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 </style>
 </head>
 <body>
@@ -122,15 +143,19 @@ a{color:var(--o1)}
         <ellipse cx="0" cy="0" rx="20" ry="4" fill="#121230"/>
       </g>
     </svg>
-    <h1 class="title">SALT LAB<span>Mystery Tube</span></h1>
-    <p>Every level gives you a tube with a secret salt. Pour reagents, watch what happens, crack the salt.</p>
+    <h1 class="title">CHEM LAB<span>Practical Game</span></h1>
+    <p>Crack mystery salts and nail titrations, the same 16 marks you get tomorrow.</p>
     <div class="starpill" id="homeStars">⭐ 0 · LVL 1</div>
-    <button class="cb g" id="play" type="button" style="font-size:34px;padding:12px 44px">PLAY</button>
-    <button class="cb b sm" id="hintToggle" type="button">💡 HINTS: ON</button>
+    <div class="modes">
+      <button class="cb g" id="play" type="button">🧂 SALT LAB<small>Find the mystery salt</small></button>
+      <button class="cb o" id="playTit" type="button">💧 TITRATION<small>Hit the perfect pink end point</small></button>
+    </div>
+    <div class="toggles"><button class="cb b sm" id="hintToggle" type="button">💡 HINTS: ON</button><button class="cb b sm" id="recToggle" type="button">🧂 ALL SALTS</button></div>
     <div class="howto">
       <b>1.</b> Pick a reagent with <b>◀ ▶</b>, hit <b>POUR</b>.<br>
       <b>2.</b> Find the <b>− part</b> (anion) first, then the <b>+ part</b> (cation, group 0 → VI).<br>
       <b>3.</b> Hit <b>GUESS</b> when you know both. Fewer pours = more ⭐.<br>
+      <b>Titration:</b> answer the setup, hold <b>FLOW</b>, finish with <b>DROP</b>, <b>STOP</b> at light pink, get 3 matching readings, then do the maths.<br>
       <span style="opacity:.8">Turn hints off once you're good. That's exam mode.</span>
     </div>
     <div style="font-size:13px;color:var(--mute)"><a href="easy.html">Easy notes</a> · <a href="viva.html">Viva</a></div>
@@ -203,8 +228,34 @@ a{color:var(--o1)}
       <button class="cb o" id="guessBtn" type="button">GUESS</button>
     </div>
   </section>
-</div>
 
+  <!-- TITRATION -->
+  <section class="screen" id="tit">
+    <div class="hud">
+      <div class="title lvl" id="tlvl" style="font-size:26px">TITRATION 1</div>
+      <div class="right"><span class="tests" id="tstars">⭐⭐⭐</span><button class="cb r sm" id="thome" type="button">✕</button></div>
+    </div>
+    <div class="bubble" id="ttask" style="margin-top:8px"></div>
+    <div class="stage" style="height:300px">
+      <svg viewBox="0 0 360 390" aria-label="burette and conical flask">
+        <defs><clipPath id="fclip"><path d="M152 306 L198 306 L198 322 L246 376 L104 376 L152 322Z"/></clipPath></defs>
+        <g id="ticks"></g>
+        <rect id="bliq" x="163" y="255" width="24" height="0" fill="#7a1fa2"/>
+        <rect x="160" y="10" width="30" height="250" rx="6" fill="rgba(255,255,255,.07)" stroke="#9fd8ea" stroke-width="4"/>
+        <rect x="168" y="30" width="5" height="210" rx="2.5" fill="#fff" opacity=".25"/>
+        <path d="M168 260 L182 260 L178 298 L172 298Z" fill="#9fd8ea"/>
+        <rect x="148" y="266" width="54" height="11" rx="5.5" fill="#4e9fbd"/>
+        <rect id="tstream" x="173" y="298" width="4" height="0" fill="#7a1fa2"/>
+        <circle id="tdrop" cx="175" cy="300" r="4" fill="#7a1fa2" opacity="0"/>
+        <g clip-path="url(#fclip)"><rect id="fliq" x="90" y="340" width="170" height="40" fill="#eef6fb"/></g>
+        <path d="M150 304 L200 304 L200 322 L250 378 L100 378 L150 322Z" fill="rgba(255,255,255,.07)" stroke="#9fd8ea" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="80" y="380" width="190" height="8" rx="3" fill="#f4f4f4"/>
+        <text x="282" y="384" font-size="12" fill="#b9bde8">white tile</text>
+      </svg>
+    </div>
+    <div id="tq"></div>
+  </section>
+</div>
 <!-- guess overlay -->
 <div class="ov" id="ovGuess"><div class="panel" id="gpanel"></div></div>
 <!-- notebook overlay -->
@@ -245,6 +296,7 @@ var R=[
   {id:'agnh',n:'…then add NH₄OH to that ppt',f:function(s){if(s.a==='cl')return {t:'The white ppt dissolves completely.',h:'AgCl dissolves in NH₄OH → Cl⁻ confirmed.',liq:CLEAR};if(s.a==='br')return {t:'The ppt only partly dissolves.',h:'AgBr partly soluble → Br⁻.',liq:CLEAR,ppt:'#efe3a0'};return none('Nothing to dissolve (no ppt).');}},
   {id:'cl2',n:'Chlorine water + CS₂, shake',f:function(s){if(s.a==='br')return {t:'The bottom CS₂ layer turns orange-brown.',h:'Orange layer → Br⁻ confirmed. (Violet would mean I⁻.)',liq:CLEAR,bottom:'#d9792b'};return none('CS₂ layer stays colourless.');}},
   {id:'chromyl',n:'Chromyl chloride test',f:function(s){if(s.a==='cl')return {t:'Orange-red vapours. Passed into NaOH → yellow solution. + acetic acid + lead acetate → yellow ppt.',h:'Only chloride gives this → Cl⁻ confirmed.',gas:'#e2582a',liq:'#f2d43a',ppt:'#f2c414'};if(s.a==='br')return {t:'Brown Br₂ vapours, no yellow chromate in NaOH.',h:'Negative → not chloride.',gas:'#b5522a'};return none();}},
+  {id:'dpa',n:'Diphenylamine test',f:function(s){return s.a==='no3'?{t:'Deep blue colour.',h:'Diphenylamine + conc H₂SO₄ turns blue with nitrate → NO₃⁻.',liq:'#2346c8'}:none('No blue colour.');}},
   {id:'ring',n:'Brown ring test (FeSO₄ + conc H₂SO₄)',f:function(s){if(s.a==='no3')return {t:'A brown ring forms where the two layers meet.',h:'[Fe(H₂O)₅NO]²⁺ → NO₃⁻ confirmed.',liq:'#e8f1d6',ring:'#6b3414'};return none('No brown ring.');}},
   {id:'oxp',n:'Rub with oxalic acid paste',f:function(s){return s.a==='ac'?{t:'Strong vinegar smell.',h:'Acetic acid released → CH₃COO⁻ confirmed.'}:none('No smell.');}},
   {id:'fecl3',n:'Neutral FeCl₃, then boil',f:function(s){return s.a==='ac'?{t:'Deep red colour. On boiling, a reddish-brown ppt.',h:'CH₃COO⁻ confirmed.',liq:'#b3261e',ppt:'#7a3414'}:none('No red colour.');}},
@@ -290,16 +342,19 @@ var R=[
 /* ===== game layer ===== */
 var $=function(id){return document.getElementById(id);};
 var CAT=['LOOK','− PART','+ PART'];
-var COL={dil:'#ffe9a8',conc:'#fff1c0',cu:'#c87533',ag:'#e8eef3',agnh:'#d8f0ff',cl2:'#cdf08f',chromyl:'#f07a28',ring:'#b9e3a0',fecl3:'#e8a83a',bacl2:'#e8eef3',pbac:'#eeeeee',moly:'#f3eab8',mgso4:'#eaf2f8',cacl2:'#eaf2f8',kmno4:'#c2189b',naoh:'#dff3ff',ness:'#f2d27a',g1:'#ffe9a8',g2:'#f6f3b0',g3:'#dff3ff',g4:'#f6f3b0',g5:'#e9f5ff',g6:'#e9f5ff',ki:'#f4f4f4',k2cro4:'#f6d21e',naohx:'#dff3ff',ferro:'#f4e27a',lake:'#4a7fe2',amso4:'#eef0ff',amox:'#eef0ff',water:'#9fd3ff'};
+var COL={dpa:'#e9eef6',dil:'#ffe9a8',conc:'#fff1c0',cu:'#c87533',ag:'#e8eef3',agnh:'#d8f0ff',cl2:'#cdf08f',chromyl:'#f07a28',ring:'#b9e3a0',fecl3:'#e8a83a',bacl2:'#e8eef3',pbac:'#eeeeee',moly:'#f3eab8',mgso4:'#eaf2f8',cacl2:'#eaf2f8',kmno4:'#c2189b',naoh:'#dff3ff',ness:'#f2d27a',g1:'#ffe9a8',g2:'#f6f3b0',g3:'#dff3ff',g4:'#f6f3b0',g5:'#e9f5ff',g6:'#e9f5ff',ki:'#f4f4f4',k2cro4:'#f6d21e',naohx:'#dff3ff',ferro:'#f4e27a',lake:'#4a7fe2',amso4:'#eef0ff',amox:'#eef0ff',water:'#9fd3ff'};
 var SPECIAL={look:'👀',smell:'👃',flame:'🔥',char:'⚫',rod:'🥢',oxp:'🥄'};
-var st={lvl:1,stars:0,hints:true};
+var st={lvl:1,stars:0,hints:true,rec:false,tlvl:1};
 try{var sv=JSON.parse(localStorage.getItem('saltGame')||'null');if(sv)st=Object.assign(st,sv);}catch(e){}
 function save(){try{localStorage.setItem('saltGame',JSON.stringify(st));}catch(e){}}
 var salt,tests,wrongs,log,cat=0,idx=[0,0,0],busy=false,last=-1;
 
-function homeUpdate(){$('homeStars').textContent='⭐ '+st.stars+' · LVL '+st.lvl;$('hintToggle').textContent='💡 HINTS: '+(st.hints?'ON':'OFF');}
+function homeUpdate(){$('homeStars').textContent='⭐ '+st.stars+' · SALT LVL '+st.lvl+' · TITRATION '+st.tlvl;$('hintToggle').textContent='💡 HINTS: '+(st.hints?'ON':'OFF');$('recToggle').textContent=st.rec?'📌 RECORD 10 ONLY':'🧂 ALL 22 SALTS';}
 homeUpdate();
 $('hintToggle').onclick=function(){st.hints=!st.hints;save();homeUpdate();};
+$('recToggle').onclick=function(){st.rec=!st.rec;save();homeUpdate();};
+$('playTit').onclick=function(){$('home').classList.remove('on');$('tit').classList.add('on');tNew();};
+$('thome').onclick=function(){tStopFlow();$('tit').classList.remove('on');$('home').classList.add('on');homeUpdate();};
 $('play').onclick=function(){$('home').classList.remove('on');$('game').classList.add('on');newLevel();};
 $('homeBtn').onclick=function(){$('game').classList.remove('on');$('home').classList.add('on');homeUpdate();};
 
@@ -358,8 +413,9 @@ $('pour').onclick=function(){
 
 /* levels */
 function newLevel(){
-  var i;do{i=Math.floor(Math.random()*SALTS.length);}while(i===last&&SALTS.length>1);last=i;
-  var x=SALTS[i];salt={name:x[0],a:x[1],c:x[2],rec:!!x[3]};tests=0;wrongs=0;log=[];
+  var pool=st.rec?SALTS.filter(function(x){return x[3];}):SALTS;
+  var i;do{i=Math.floor(Math.random()*pool.length);}while(i===last&&pool.length>1);last=i;
+  var x=pool[i];salt={name:x[0],a:x[1],c:x[2],rec:!!x[3]};tests=0;wrongs=0;log=[];
   $('lvl').textContent='LVL '+st.lvl;$('tcount').textContent='🧪 0';resetTube();
   $('bubble').innerHTML='<div class="what">Lab assistant</div><div class="saw">New mystery tube! Start with <b>LOOK</b>, then find the <b>− PART</b>, then the <b>+ PART</b>.</div>';
   cat=0;idx=[0,0,0];[].forEach.call($('tabs').children,function(x,j){x.classList.toggle('on',j===0);});showPick();
@@ -405,6 +461,160 @@ function finish(s,gave){
     '<button type="button" class="cb g" data-x="next">NEXT LEVEL ▶</button>';
   if(!gave&&s>0)confetti();
 }
+/* ===== TITRATION MODE ===== */
+var STD=[
+ {name:'oxalic acid',den:50,n:2,mm:126,heat:true},
+ {name:'oxalic acid',den:20,n:2,mm:126,heat:true},
+ {name:"Mohr's salt",den:20,n:1,mm:392,heat:false},
+ {name:"Mohr's salt",den:40,n:1,mm:392,heat:false}];
+var T={},flowT=null,fadeT=null;
+var B0=20,PX=4.6; /* burette: 0 mL at y=20, 4.6 px per mL */
+function r1(x){return Math.round(x*10)/10;}
+function rN(x,d){var m=Math.pow(10,d);return Math.round(x*m)/m;}
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function tTicks(){var h='';for(var m=0;m<=50;m+=1){var y=B0+m*PX,big=m%5===0;h+='<line x1="'+(big?190:190)+'" x2="'+(big?178:184)+'" y1="'+y+'" y2="'+y+'" stroke="#9fd8ea" stroke-width="'+(big?1.6:.8)+'"/>';if(m%10===0)h+='<text x="196" y="'+(y+4)+'" font-size="11" fill="#b9bde8">'+m+'</text>';}$('ticks').innerHTML=h;}
+tTicks();
+function tStars(){var m=T.mist,s=m===0?3:m<=2?2:1;$('tstars').textContent='⭐'.repeat(s)+'☆'.repeat(3-s);return s;}
+function tLevel(reading){var y=B0+reading*PX;$('bliq').setAttribute('y',y);$('bliq').setAttribute('height',Math.max(0,258-y));}
+function tFlask(col,ms){var f=$('fliq');f.style.transition='fill '+(ms||250)+'ms';f.setAttribute('fill',col);}
+function tSay(t){$('ttask').innerHTML=t;}
+
+function tNew(){
+  var s=STD[Math.floor(Math.random()*STD.length)];
+  var veq=r1(7+Math.random()*5);
+  T={s:s,veq:veq,V2:10,M1:s.n*(1/s.den)*10/(5*veq),mist:0,qi:0,trials:[],cur:null,phase:'setup'};
+  $('tlvl').textContent='TITRATION '+st.tlvl;tStars();
+  $('bliq').setAttribute('height',0);tFlask('#eef6fb');$('tstream').setAttribute('height',0);
+  tSay('<div class="what">Your task</div><div class="saw">Find the <b>molarity</b> and <b>strength</b> of the given KMnO₄ by titrating it against <b>M/'+s.den+' '+s.name+'</b>.</div>');
+  tQuestion();
+}
+function tQs(){var s=T.s;return [
+ {q:'What goes in the BURETTE?',o:[['KMnO₄ (the purple one)',1,'Yes! KMnO₄ goes on top in the burette.'],[cap(s.name),0,cap(s.name)+' is the standard solution. It goes in the flask, measured with a pipette.'],['Distilled water',0,'Water won\'t tell you anything.']]},
+ {q:'10 mL of '+s.name+' is in the flask. Now add…',o:[['1 test tube of dil. H₂SO₄',1,'Correct. KMnO₄ only works properly in acid.'],['dil. HCl',0,'No! KMnO₄ oxidises HCl to Cl₂ and gets wasted.'],['dil. HNO₃',0,'No! HNO₃ is itself an oxidising agent.']]},
+ s.heat?{q:'Oxalic acid in the flask. Before titrating you…',o:[['Heat it to 60–70 °C',1,'Right. The reaction is very slow when cold.'],['Boil it strongly',0,'Too hot! Oxalic acid starts decomposing above ~80 °C.'],['Keep it cold',0,'It would react super slowly. Warm it to 60–70 °C.']]}
+        :{q:"Mohr's salt in the flask. Before titrating you…",o:[['Do NOT heat it',1,'Right. Heating lets air oxidise Fe²⁺ to Fe³⁺.'],['Heat it to 60–70 °C',0,'No, that\'s for oxalic acid. Fe²⁺ would get oxidised.'],['Boil it',0,'Definitely not!']]},
+ {q:'Which indicator do you add?',o:[['None. KMnO₄ is a self-indicator',1,'Yes. Its own purple colour shows the end point.'],['Phenolphthalein',0,'That\'s for acid–base titration (your vinegar project), not this.'],['Methyl orange',0,'Acid–base indicator. Not used here.']]},
+ {q:'KMnO₄ is dark. Which meniscus do you read?',o:[['Upper meniscus',1,'Correct. You can\'t see the bottom curve in a dark liquid.'],['Lower meniscus',0,'That\'s for colourless liquids. KMnO₄ is too dark.']]}
+];}
+function tQuestion(){
+  var qs=tQs(),q=qs[T.qi];
+  var h='<div class="qtitle">SETUP '+(T.qi+1)+'/'+qs.length+': '+q.q+'</div><div class="choices one">';
+  shuf(q.o).forEach(function(o){h+='<button type="button" class="cb b" data-ok="'+o[1]+'" data-fb="'+o[2].replace(/"/g,'&quot;')+'">'+o[0]+'</button>';});
+  $('tq').innerHTML=h+'</div><div id="tfb"></div>';
+  $('tq').onclick=function(e){var b=e.target.closest('button[data-ok]');if(!b||b.disabled)return;
+    var fb=$('tfb');
+    if(b.dataset.ok==='1'){fb.className='fb ok';fb.textContent='✅ '+b.dataset.fb;[].forEach.call($('tq').querySelectorAll('button'),function(x){x.disabled=true;});
+      if(T.qi===0)tLevel(0);
+      setTimeout(function(){T.qi++;if(T.qi<tQs().length)tQuestion();else tRunStart();},1100);}
+    else{T.mist++;tStars();b.disabled=true;fb.className='fb bad';fb.textContent='❌ '+b.dataset.fb;}
+  };
+}
+function tRunStart(){
+  T.phase='run';tLevel(0);
+  tSay('<div class="what">Titrate!</div><div class="saw">Hold <b>FLOW</b> to run KMnO₄ in fast. Near the end, use <b>DROP</b>. Hit <b>STOP</b> at the first <b>light permanent pink</b>.</div>');
+  tTrial(0);
+}
+function tTrial(ini){
+  T.cur={ini:ini,v:0,done:false};tFlask(T.s.heat?'#f3f8fb':'#eef6fb');tLevel(ini);tRender();
+}
+function tReading(){return r1(T.cur.ini+T.cur.v);}
+function tRender(){
+  var c=T.cur,n=T.trials.length+1,h='';
+  h+='<div class="readout"><span>Trial '+n+'</span><span>Burette: <b>'+tReading().toFixed(1)+' mL</b></span><span>Used: <b>'+r1(c.v).toFixed(1)+'</b></span></div>';
+  if(!c.done){
+    h+='<div class="tctl"><button type="button" class="cb g" id="tflow">FLOW ▼</button><button type="button" class="cb b" id="tdropb">DROP 💧</button><button type="button" class="cb r" id="tstop">STOP ✋</button></div>';
+  }else{
+    var good=T.trials.filter(function(t){return t.good;});
+    h+='<div class="tctl" style="grid-template-columns:1fr'+(good.length>=3?' 1fr':'')+'"><button type="button" class="cb b" id="tnexttrial">NEXT TRIAL ▶</button>'+(good.length>=3?'<button type="button" class="cb o" id="tcalc">CALCULATE ▶</button>':'')+'</div>';
+  }
+  if(T.trials.length){
+    h+='<table class="ttab"><tr><th>S.No.</th><th>Initial (mL)</th><th>Final (mL)</th><th>Volume (mL)</th></tr>';
+    T.trials.forEach(function(t,i){h+='<tr><td>'+(i+1)+'</td><td>'+t.ini.toFixed(1)+'</td><td>'+t.fin.toFixed(1)+'</td><td class="'+(t.good?'':'x')+'">'+t.vol.toFixed(1)+(t.good?'':' ✗')+'</td></tr>';});
+    h+='</table><div class="mute" style="font-size:13px;margin-top:6px;color:var(--mute)">Need 3 good (concordant) readings. ✗ = overshot, doesn\'t count.</div>';
+  }
+  $('tq').innerHTML=h;$('tq').onclick=null;
+  if(!c.done){
+    var fl=$('tflow');
+    fl.addEventListener('pointerdown',function(e){e.preventDefault();tStartFlow();});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){fl.addEventListener(ev,tStopFlow);});
+    $('tdropb').onclick=function(){tAdd(0.1,true);};
+    $('tstop').onclick=tStop;
+  }else{
+    $('tnexttrial').onclick=function(){var last=T.trials[T.trials.length-1].fin;
+      if(50-last<T.veq+3){tSay('<div class="what">Refill</div><div class="saw">Not enough KMnO₄ left, so you refilled the burette to 0.0 mL.</div>');tTrial(0);}
+      else{tSay('<div class="what">Next trial</div><div class="saw">Fresh 10 mL '+T.s.name+' + dil H₂SO₄'+(T.s.heat?', warmed to 60–70 °C':'')+'. Initial reading = last final reading ('+last.toFixed(1)+' mL).</div>');tTrial(last);}};
+    if($('tcalc'))$('tcalc').onclick=tCalcStart;
+  }
+}
+function tUpdateReadout(){var r=$('tq').querySelector('.readout');if(r)r.innerHTML='<span>Trial '+(T.trials.length+1)+'</span><span>Burette: <b>'+tReading().toFixed(1)+' mL</b></span><span>Used: <b>'+r1(T.cur.v).toFixed(1)+'</b></span>';}
+function tStartFlow(){if(flowT||T.cur.done)return;$('tstream').setAttribute('height',62);flowT=setInterval(function(){tAdd(0.2,false);},120);}
+function tStopFlow(){if(flowT){clearInterval(flowT);flowT=null;}$('tstream').setAttribute('height',0);}
+function tAdd(dv,isDrop){
+  var c=T.cur;if(c.done)return;
+  if(tReading()+dv>50){tStopFlow();tSay('<div class="what">Burette empty</div><div class="saw">You hit 50 mL! Way past the end point.</div>');return;}
+  c.v=r1(c.v+dv);tLevel(tReading());tUpdateReadout();
+  if(isDrop){var d=$('tdrop');d.setAttribute('opacity',1);d.setAttribute('cy',300);d.style.transition='none';void d.getBBox();d.style.transition='cy .35s ease-in, opacity .35s';setTimeout(function(){d.setAttribute('cy',345);d.setAttribute('opacity',0);},10);}
+  var e=T.veq,v=c.v;
+  clearTimeout(fadeT);
+  if(v>=e+1){tFlask('#a3127f');}
+  else if(v>=e+0.3){tFlask('#e04fb0');}
+  else if(v>=e-1e-9){tFlask('#f7b6da');}
+  else{
+    var near=e-v<=1.2,slowStart=T.s.heat&&v<=0.6,ms=near||slowStart?1500:300;
+    tFlask('#f2a3cf',80);
+    fadeT=setTimeout(function(){tFlask(T.s.heat?'#f3f8fb':'#eef6fb',ms);},160);
+    if(near&&isDrop!==undefined)tSay('<div class="what">Careful…</div><div class="saw">The pink now takes a while to fade. You\'re close. Go <b>drop by drop</b> and swirl.</div>');
+    else if(slowStart)tSay('<div class="what">Hmm, slow</div><div class="saw">The first drops fade slowly. That\'s normal: Mn²⁺ forms and then speeds up the reaction (<b>autocatalysis</b>).</div>');
+  }
+}
+function tStop(){
+  tStopFlow();var c=T.cur,e=T.veq,v=c.v;
+  if(v<e-1e-9){T.mist++;tStars();tSay('<div class="what">Not yet!</div><div class="saw">It\'s still colourless after swirling, so that\'s not the end point. Keep going.</div>');return;}
+  c.done=true;var good=v<=e+0.1+1e-9;
+  T.trials.push({ini:c.ini,fin:tReading(),vol:r1(v),good:good});
+  if(good)tSay('<div class="what">End point!</div><div class="saw">Light permanent pink. Perfect! Reading recorded: <b>'+r1(v).toFixed(1)+' mL</b>.</div>');
+  else{T.mist++;tStars();tSay('<div class="what">Overshot 😬</div><div class="saw">It\'s too pink, so you added extra KMnO₄. This reading doesn\'t count. Next time switch to DROP earlier.</div>');}
+  tRender();
+}
+function tConc(){var g=T.trials.filter(function(t){return t.good;}).map(function(t){return t.vol;}),cnt={},best=g[0];g.forEach(function(v){cnt[v]=(cnt[v]||0)+1;if(cnt[v]>cnt[best])best=v;});return best;}
+function tCalcStart(){
+  T.phase='calc';var s=T.s,Vc=tConc();T.Vc=Vc;T.M1u=s.n*(1/s.den)*T.V2/(5*Vc);T.hint=false;
+  tSay('<div class="what">Maths time</div><div class="saw">Concordant reading = <b>'+Vc.toFixed(1)+' mL</b>. Now find the molarity of KMnO₄.</div>');
+  var h='<div class="calc"><div class="qtitle" style="margin-top:0">Molarity of KMnO₄ (M₁)</div>'+
+   '<div class="eq">n₁M₁V₁ = n₂M₂V₂\nn₁ = 5 (KMnO₄)   V₁ = '+Vc.toFixed(1)+' mL\nn₂ = ?  ('+s.name+')   M₂ = 1/'+s.den+'   V₂ = '+T.V2+' mL</div>'+
+   '<input id="tm1" type="number" step="0.0001" inputmode="decimal" placeholder="e.g. 0.0102">'+
+   '<div style="display:flex;gap:8px"><button type="button" class="cb g sm" id="tchk1">CHECK</button><button type="button" class="cb b sm" id="thint">💡 SHOW WORKING</button></div><div id="tfb1"></div></div>';
+  $('tq').innerHTML=h;$('tq').onclick=null;
+  $('thint').onclick=function(){if(!T.hint){T.hint=true;T.mist++;tStars();}
+    $('tfb1').className='fb ok';$('tfb1').innerHTML='5 × M₁ × '+Vc.toFixed(1)+' = '+s.n+' × (1/'+s.den+') × '+T.V2+'<br>M₁ = '+rN(s.n*T.V2/s.den,4)+' ÷ '+rN(5*Vc,2)+' = <b>'+rN(T.M1u,4)+' M</b><br><span style="opacity:.8">n₂ = '+s.n+' because '+(s.n===2?'C₂O₄²⁻ → 2CO₂ loses 2 e⁻':'Fe²⁺ → Fe³⁺ loses 1 e⁻')+'.</span>';};
+  $('tchk1').onclick=function(){var u=parseFloat($('tm1').value),fb=$('tfb1');
+    if(!(u>0)){fb.className='fb bad';fb.textContent='Type a number first.';return;}
+    if(Math.abs(u-T.M1u)/T.M1u<0.03){fb.className='fb ok';fb.innerHTML='✅ M₁ = '+rN(T.M1u,4)+' M. Nice!';setTimeout(tCalc2,900);}
+    else{T.mist++;tStars();fb.className='fb bad';fb.innerHTML='❌ Not quite. Check n₂ ('+s.name+' n = ?) and that M₂ = 1/'+s.den+' = '+rN(1/s.den,4)+'.';}};
+}
+function tCalc2(){
+  var S=T.M1u*158;
+  var h='<div class="calc"><div class="qtitle" style="margin-top:0">Strength of KMnO₄ (g/L)</div>'+
+   '<div class="eq">Strength = Molarity × Molar mass\n        = '+rN(T.M1u,4)+' × 158</div>'+
+   '<input id="ts" type="number" step="0.01" inputmode="decimal" placeholder="e.g. 1.61">'+
+   '<button type="button" class="cb g sm" id="tchk2">CHECK</button><div id="tfb2"></div></div>';
+  $('tq').innerHTML=h;
+  $('tchk2').onclick=function(){var u=parseFloat($('ts').value),fb=$('tfb2');
+    if(Math.abs(u-S)/S<0.03){tWin(S);}
+    else{T.mist++;tStars();fb.className='fb bad';fb.innerHTML='❌ Multiply your molarity by 158 (molar mass of KMnO₄).';}};
+}
+function tWin(S){
+  var s=tStars(),p=$('gpanel');st.stars+=s;save();
+  var stars='';for(var i=0;i<3;i++)stars+='<span class="'+(i<s?'':'off')+'" style="animation-delay:'+(i*.18)+'s">⭐</span>';
+  p.innerHTML='<h2 class="title">TITRATION DONE!</h2><div class="stars">'+stars+'</div>'+
+   '<p>'+(T.mist===0?'Flawless. Exam-ready.':T.mist+' mistake'+(T.mist>1?'s':'')+'. Replay for ⭐⭐⭐.')+'</p>'+
+   '<div class="resline"><b>Write in exam:</b><br>Concordant reading = '+T.Vc.toFixed(1)+' mL<br>Molarity of KMnO₄ = '+rN(T.M1u,4)+' M<br>Strength of KMnO₄ = '+rN(S,3)+' g/L</div>'+
+   '<button type="button" class="cb g" data-x="tnext">NEXT TITRATION ▶</button>';
+  $('ovGuess').classList.add('on');if(s>0)confetti();
+}
+$('gpanel').addEventListener('click',function(e){var b=e.target.closest('button[data-x="tnext"]');if(!b)return;$('ovGuess').classList.remove('on');st.tlvl++;save();tNew();});
+
 function confetti(){var cs=['#86f24f','#ffd23f','#ff7a7a','#7fb5ff','#ff8ad8'];for(var i=0;i<60;i++){var d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animation='fall '+(1.6+Math.random()*1.6)+'s linear '+(Math.random()*.5)+'s forwards';document.body.appendChild(d);setTimeout(function(x){return function(){x.remove();};}(d),4000);}}
 </script>
 </body>
